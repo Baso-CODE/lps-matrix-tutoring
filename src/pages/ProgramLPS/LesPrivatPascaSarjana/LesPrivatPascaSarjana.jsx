@@ -1,183 +1,376 @@
+import { lazy, Suspense } from "react";
 import { Helmet } from "react-helmet-async";
+
+import HeadingLPSProgramDynamic from "../../../components/HeadingLPSProgramDynamic/HeadingLPSProgramDynamic";
+import LazySection from "../../../components/LazySection/LazySection";
+
+import { testimoniWaSliderPascaSarjanaData } from "../../../helpers/DummyData/Pascasarjana/pascasarjanaDammyData";
+
 import "./LesPrivatPascaSarjana.css";
 
-import GaleryBelajarSiswa from "../../../components/GaleryBelajarSiswa/GaleryBelajarSiswa";
-import HeadingLPSProgramDynamic from "../../../components/HeadingLPSProgramDynamic/HeadingLPSProgramDynamic";
-import Slider from "../../../components/Slider/Slider";
-import SliderTestimoniSiswa from "../../../components/SliderTestimoniSiswa/SliderTestimoniSiswa";
-import TestimoniWaSlider from "../../../components/TestimoniWaSlider/TestimoniWaSlider";
-import UnivPengajarLps from "../../../components/UnivPengajarLps/UnivPengajarLps";
-import { testimoniWaSliderPascaSarjanaData } from "../../../helpers/DummyData/Pascasarjana/pascasarjanaDammyData";
-import ProfileTutor from "../../HomePage/Components/ProfileTutor/ProfileTutor";
-import SuccessStory from "../../HomePage/Components/SuccessStory/SuccessStory";
-import TestimoniWaSiswa from "../../HomePage/Components/TestimoniWaSiswa/TestimoniWaSiswa";
-import VisiEndMisiLps from "../../HomePage/Components/VisiEndMisiLps/VisiEndMisiLps";
-import AllAlumniLpsImage from "../../ListSiswaLPS/AllAlumniLps/AllAlumniLpsImage";
-import ListSiswaLPS from "../../ListSiswaLPS/ListSiswaLPS";
-import FasilitasPascaSarjana from "./Components/FasilitasPascaSarjana";
-import PaketBelajarPascaSarjana from "./Components/PaketBelajarPascaSarjana/PaketBelajarPascaSarjana";
-import ProgramIntensiPascaSarjana from "./Components/ProgramIntensiPascaSarjana/ProgramIntensiPascaSarjana";
+// ========================================
+// LAZY COMPONENTS
+// ========================================
 
-const LesPrivatPascaSarjana = () => {
-  const baseUrl = "https://apps.lesprivatmasukptn.com";
+const Slider = lazy(() => import("../../../components/Slider/Slider"));
 
-  const pascaSarjanaImagesDescktop = [
-    "/images/program/program-LPS-UJIAN-MASUK-PASCASARJANA-S2-S3.webp",
-  ];
+const FasilitasPascaSarjana = lazy(
+  () => import("./Components/FasilitasPascaSarjana"),
+);
 
-  const pascaSarjanaImagesMobile = [
-    "/images/program/program-LPS-UJIAN-MASUK-PASCASARJANA-S2-S3-mobile.webp",
-  ];
+const PaketBelajarPascaSarjana = lazy(
+  () =>
+    import("./Components/PaketBelajarPascaSarjana/PaketBelajarPascaSarjana"),
+);
 
-  const pascaSarjanaDefaultProgramName =
-    "Les Privat Ujian Masuk Pascasarjana (S2/S3)";
-  const pascaSarjanaProgramNameDisplay =
-    "Super Intensif Privat Ujian Masuk Simak UI S2/S3 & Pascasarjana PTN Favorit";
+const ProgramIntensiPascaSarjana = lazy(
+  () =>
+    import("./Components/ProgramIntensiPascaSarjana/ProgramIntensiPascaSarjana"),
+);
 
-  const pascaSarjanaDescription = [
-    `Menghadapi ujian masuk Pascasarjana seperti <span class='color-highlight'>SIMAK UI S2/S3</span> dan seleksi Pascasarjana universitas lainnya membutuhkan strategi belajar yang tepat, pemahaman materi yang mendalam, serta pendampingan belajar secara intensif.`,
-    `<span class='color-highlight'>LPS Education</span> memiliki Layanan Program Les Privat Persiapan Ujian Masuk Pascasarjana S2/S3 untuk berbagai Perguruan Tinggi di antaranya UI, UGM, ITB, Unpad, UNJ, Unair, dan lainnya. Kami hadir sebagai pendamping belajar Anda agar sukses meraih impian melanjutkan studi ke jenjang yang lebih tinggi.`,
-    `Layanan kami mencakup Les Privat Simak UI S2/S3/Profesi/Spesialis, Les Privat SMUP Unpad Pascasarjana, Les Privat SM ITB Pascasarjana, Les Privat UM UGM Pascasarjana, dan ujian masuk Pascasarjana PTN lainnya.`,
-    `Program belajar difokuskan pada pendalaman konsep dasar materi dan peningkatan keterampilan penyelesaian soal-soal Ujian Masuk Pascasarjana S2/S3, yaitu <span class='color-highlight'>TPA dan Bahasa Inggris</span>. Kami menjamin jadwal belajar fleksibel dan tutor yang kompeten.`,
-  ];
-  const canonicalUrl = `${baseUrl}/les-privat-pascasarjana-terbaik`;
+const VisiEndMisiLps = lazy(
+  () => import("../../HomePage/Components/VisiEndMisiLps/VisiEndMisiLps"),
+);
 
-  const ogImage =
-    "https://apps.lesprivatmasukptn.com/images/program/PASCA-SARJANA.webp"; //
+const ProfileTutor = lazy(
+  () => import("../../HomePage/Components/ProfileTutor/ProfileTutor"),
+);
 
-  const pageTitle = `🎓 Les Privat Pascasarjana Online & Offline | Persiapan S2/S3 - LPS Education`;
-  const descriptionContent = `Dapatkan bimbingan les privat pascasarjana (S2/S3) untuk persiapan ujian masuk UI, UGM, ITB, Unair, dan PTN lainnya dari LPS Education. Tersedia online dan guru datang ke rumah. Pengajar profesional.`;
-  const ogTitle = `Les Privat Pascasarjana Online & Offline | Persiapan S2/S3 - LPS Education`;
-  const ogDescription = `Program les privat pascasarjana (S2/S3) intensif untuk membantu Anda lolos seleksi universitas ternama. Pengajar berpengalaman, materi lengkap, dan fasilitas terbaik dari LPS Education.`;
-  const twitterTitle = `Les Privat Pascasarjana | LPS Education`;
-  const twitterDescription = `Persiapan pascasarjana (S2/S3) terbaik dengan bimbingan privat online atau guru datang ke rumah. Lolos ujian masuk PTN favorit bersama LPS Education.`;
+const UnivPengajarLps = lazy(
+  () => import("../../../components/UnivPengajarLps/UnivPengajarLps"),
+);
 
-  const ogImageAlt = "Les Privat Pascasarjana Online Offline LPS Education";
+const GaleryBelajarSiswa = lazy(
+  () => import("../../../components/GaleryBelajarSiswa/GaleryBelajarSiswa"),
+);
 
-  const articleTags = [
-    "les privat pascasarjana",
-    "bimbingan pascasarjana",
-    "persiapan S2",
-    "persiapan S3",
-    "ujian masuk pascasarjana",
-    "les masuk UI S2",
-    "les masuk UGM S2",
-    "les masuk ITB S2",
-    "les masuk Unair S2",
-    "bimbingan tesis",
-    "bimbingan disertasi",
-    "les privat online",
-    "guru privat pascasarjana",
-    "LPS Education",
-    "TOEFL ITP",
-    "IELTS",
-    "TPA OTO Bappenas",
-    "TPU",
-    "TOEFL-like",
-  ];
+const TestimoniWaSlider = lazy(
+  () => import("../../../components/TestimoniWaSlider/TestimoniWaSlider"),
+);
 
+const SuccessStory = lazy(
+  () => import("../../HomePage/Components/SuccessStory/SuccessStory"),
+);
+
+const TestimoniWaSiswa = lazy(
+  () => import("../../HomePage/Components/TestimoniWaSiswa/TestimoniWaSiswa"),
+);
+
+const AllAlumniLpsImage = lazy(
+  () => import("../../ListSiswaLPS/AllAlumniLps/AllAlumniLpsImage"),
+);
+
+const ListSiswaLPS = lazy(() => import("../../ListSiswaLPS/ListSiswaLPS"));
+
+const SliderTestimoniSiswa = lazy(
+  () => import("../../../components/SliderTestimoniSiswa/SliderTestimoniSiswa"),
+);
+
+// ========================================
+// DEFERRED SECTION
+// ========================================
+
+const DeferredSection = ({ children, minHeight = 350 }) => (
+  <LazySection minHeight={minHeight} rootMargin="300px 0px">
+    <Suspense fallback={null}>{children}</Suspense>
+  </LazySection>
+);
+
+// ========================================
+// WEBSITE CONFIG
+// ========================================
+
+const BASE_URL = "https://apps.lesprivatmasukptn.com";
+
+const CANONICAL_URL = `${BASE_URL}/les-privat-pascasarjana-terbaik`;
+
+const OG_IMAGE = `${BASE_URL}/images/program/PASCA-SARJANA.webp`;
+
+// ========================================
+// OPTIMIZED HERO IMAGES
+// ========================================
+
+const pascaSarjanaImagesDesktop = [
+  "/images/program/program-LPS-PASCASARJANA-desktop-optimized.webp",
+];
+
+const pascaSarjanaImagesMobile = [
+  "/images/program/program-LPS-PASCASARJANA-mobile-optimized.webp",
+];
+
+// ========================================
+// HERO CONTENT
+// ========================================
+
+const DEFAULT_PROGRAM_NAME = "Les Privat Ujian Masuk Pascasarjana (S2/S3)";
+
+const PROGRAM_NAME =
+  "Super Intensif Privat Ujian Masuk Simak UI S2/S3 & Pascasarjana PTN Favorit";
+
+const pascaSarjanaDescription = [
+  `Menghadapi ujian masuk Pascasarjana seperti <span class="color-highlight">SIMAK UI S2/S3</span> dan seleksi Pascasarjana universitas lainnya membutuhkan strategi belajar yang tepat, pemahaman materi mendalam, serta pendampingan secara intensif.`,
+
+  `<span class="color-highlight">LPS Education</span> menyediakan program les privat persiapan ujian masuk Pascasarjana S2/S3 untuk berbagai perguruan tinggi, antara lain UI, UGM, ITB, Unpad, UNJ, Unair, dan perguruan tinggi lainnya.`,
+
+  `Layanan kami mencakup persiapan SIMAK UI S2/S3, seleksi Pascasarjana Unpad, ITB, UGM, serta program seleksi Pascasarjana PTN lainnya sesuai kebutuhan peserta.`,
+
+  `Program belajar difokuskan pada pendalaman konsep dan latihan soal ujian masuk Pascasarjana, khususnya <span class="color-highlight">Tes Potensi Akademik (TPA) dan Bahasa Inggris</span>, dengan jadwal belajar yang fleksibel.`,
+];
+
+// ========================================
+// SEO METADATA
+// ========================================
+
+const PAGE_TITLE = "Les Privat Pascasarjana S2/S3 | LPS Education";
+
+const META_DESCRIPTION =
+  "Les privat persiapan ujian masuk Pascasarjana S2/S3 bersama LPS Education. Belajar TPA, Bahasa Inggris, dan persiapan seleksi UI, UGM, ITB secara online atau offline.";
+
+const OG_TITLE = "Les Privat Ujian Masuk Pascasarjana S2/S3 - LPS Education";
+
+const OG_DESCRIPTION =
+  "Persiapan seleksi Pascasarjana S2/S3 bersama LPS Education. Pendampingan TPA, Bahasa Inggris, dan ujian masuk PTN dengan pilihan belajar online atau privat.";
+
+// ========================================
+// STRUCTURED DATA
+// ========================================
+
+const structuredData = {
+  "@context": "https://schema.org",
+
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+
+      "@id": `${CANONICAL_URL}#breadcrumb`,
+
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${BASE_URL}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Les Privat Pascasarjana",
+          item: CANONICAL_URL,
+        },
+      ],
+    },
+
+    {
+      "@type": "EducationalOrganization",
+
+      "@id": `${BASE_URL}/#organization`,
+
+      name: "LPS Education",
+
+      url: `${BASE_URL}/`,
+
+      logo: `${BASE_URL}/images/LOGO2.webp`,
+    },
+
+    {
+      "@type": "WebPage",
+
+      "@id": `${CANONICAL_URL}#webpage`,
+
+      url: CANONICAL_URL,
+
+      name: PAGE_TITLE,
+
+      description: META_DESCRIPTION,
+
+      inLanguage: "id-ID",
+
+      breadcrumb: {
+        "@id": `${CANONICAL_URL}#breadcrumb`,
+      },
+
+      publisher: {
+        "@id": `${BASE_URL}/#organization`,
+      },
+
+      mainEntity: {
+        "@id": `${CANONICAL_URL}#service`,
+      },
+    },
+
+    {
+      "@type": "Service",
+
+      "@id": `${CANONICAL_URL}#service`,
+
+      name: "Les Privat Ujian Masuk Pascasarjana S2/S3",
+
+      serviceType: "Bimbingan Persiapan Ujian Masuk Pascasarjana",
+
+      description: META_DESCRIPTION,
+
+      url: CANONICAL_URL,
+
+      provider: {
+        "@id": `${BASE_URL}/#organization`,
+      },
+
+      areaServed: {
+        "@type": "Country",
+        name: "Indonesia",
+      },
+    },
+  ],
+};
+
+// ========================================
+// MAIN COMPONENT
+// ========================================
+
+export default function LesPrivatPascaSarjana() {
   return (
     <>
+      {/* ================================= */}
+      {/* SEO */}
+      {/* ================================= */}
+
       <Helmet>
-        {/* Basic SEO Meta Tags */}
-        <title>{pageTitle}</title>
-        <meta name="description" content={descriptionContent} />
-        <meta
-          name="keywords"
-          content={`les privat pascasarjana, bimbingan pascasarjana, persiapan S2, persiapan S3, ujian masuk pascasarjana, les masuk UI S2, les masuk UGM S2, les masuk ITB S2, les masuk Unair S2, bimbingan tesis, bimbingan disertasi, les privat online, guru privat pascasarjana, LPS Education, TOEFL ITP, IELTS, TPA OTO Bappenas, TPU, TOEFL-like`}
-        />
-        <link rel="canonical" href={canonicalUrl} />
-        <meta
-          name="robots"
-          content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
-        />
-        {/* Open Graph Meta Tags (for social media sharing) */}
+        <title>{PAGE_TITLE}</title>
+
+        <meta name="description" content={META_DESCRIPTION} />
+
+        <meta name="robots" content="index,follow,max-image-preview:large" />
+
+        <link rel="canonical" href={CANONICAL_URL} />
+
+        {/* OPEN GRAPH */}
+
         <meta property="og:locale" content="id_ID" />
-        <meta property="og:type" content="article" />{" "}
-        {/* Diubah ke "article" */}
-        <meta property="og:title" content={ogTitle} />
-        <meta property="og:description" content={ogDescription} />
-        <meta property="og:url" content={canonicalUrl} />
+
+        <meta property="og:type" content="website" />
+
+        <meta property="og:title" content={OG_TITLE} />
+
+        <meta property="og:description" content={OG_DESCRIPTION} />
+
+        <meta property="og:url" content={CANONICAL_URL} />
+
         <meta property="og:site_name" content="LPS Education" />
-        <meta property="og:image" content={ogImage} />
-        <meta property="og:image:secure_url" content={ogImage} />
-        <meta property="og:image:width" content="800" />
-        <meta property="og:image:height" content="600" />
-        <meta property="og:image:alt" content={ogImageAlt} />
-        <meta property="og:image:type" content="image/webp" />
-        {articleTags.map((tag) => (
-          <meta key={tag} property="og:article:tag" content={tag} />
-        ))}
-        <meta property="article:section" content="Les Privat Pascasarjana" />{" "}
-        {/* Tambahkan section */}
-        {/* Twitter Card Meta Tags */}
+
+        <meta property="og:image" content={OG_IMAGE} />
+
+        <meta
+          property="og:image:alt"
+          content="Les Privat Pascasarjana S2 S3 LPS Education"
+        />
+
+        {/* TWITTER */}
+
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={twitterTitle} />
-        <meta name="twitter:description" content={twitterDescription} />
-        <meta name="twitter:image" content={ogImage} />
-        {/* Schema Markup (JSON-LD) - BreadcrumbList */}
+
+        <meta name="twitter:title" content={OG_TITLE} />
+
+        <meta name="twitter:description" content={META_DESCRIPTION} />
+
+        <meta name="twitter:image" content={OG_IMAGE} />
+
+        {/* JSON-LD */}
+
         <script type="application/ld+json">
-          {`
-            {
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
-                  "itemListElement": [
-                    {
-                      "@type": "ListItem",
-                      "position": "1",
-                      "item": {
-                        "@id": "${baseUrl}",
-                        "name": "Home"
-                      }
-                    },
-                    {
-                      "@type": "ListItem",
-                      "position": "2",
-                      "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
-                      }
-                    }
-                  ]
-                }
-              ]
-            }
-          `}
+          {JSON.stringify(structuredData)}
         </script>
       </Helmet>
+
+      {/* ================================= */}
+      {/* PAGE CONTENT */}
+      {/* ================================= */}
+
       <div className="container-all">
+        {/* ================================= */}
+        {/* ABOVE THE FOLD */}
+        {/* ================================= */}
+
         <HeadingLPSProgramDynamic
-          defaultProgramName={pascaSarjanaDefaultProgramName}
-          imageUrlsDesktop={pascaSarjanaImagesDescktop}
+          defaultProgramName={DEFAULT_PROGRAM_NAME}
+          imageUrlsDesktop={pascaSarjanaImagesDesktop}
           imageUrlsMobile={pascaSarjanaImagesMobile}
           descriptionParagraphs={pascaSarjanaDescription}
-          programName={pascaSarjanaProgramNameDisplay}
+          programName={PROGRAM_NAME}
+          imageDimensions={{
+            desktop: {
+              width: 1280,
+              height: 720,
+            },
+            mobile: {
+              width: 750,
+              height: 750,
+            },
+          }}
         />
-        <Slider />
-        <FasilitasPascaSarjana />
-        <PaketBelajarPascaSarjana />
-        <ProgramIntensiPascaSarjana />
-        {/* <InformationProgram programType={"lesprivat-pascasarjana"} /> */}
-        <VisiEndMisiLps />
-        <ProfileTutor />
-        <UnivPengajarLps />
-        {/* <AlumniLpsNew /> */}
-        <GaleryBelajarSiswa />
-        <TestimoniWaSlider
-          title={testimoniWaSliderPascaSarjanaData.title}
-          description={testimoniWaSliderPascaSarjanaData.description}
-        />
-        <SuccessStory />
-        <TestimoniWaSiswa />
-        <AllAlumniLpsImage />
-        <ListSiswaLPS />
-        <SliderTestimoniSiswa />
+
+        {/* ================================= */}
+        {/* BELOW THE FOLD */}
+        {/* ================================= */}
+
+        <DeferredSection minHeight={250}>
+          <Slider />
+        </DeferredSection>
+
+        <DeferredSection minHeight={450}>
+          <FasilitasPascaSarjana />
+        </DeferredSection>
+
+        <DeferredSection minHeight={450}>
+          <PaketBelajarPascaSarjana />
+        </DeferredSection>
+
+        <DeferredSection minHeight={450}>
+          <ProgramIntensiPascaSarjana />
+        </DeferredSection>
+
+        <DeferredSection minHeight={350}>
+          <VisiEndMisiLps />
+        </DeferredSection>
+
+        <DeferredSection minHeight={450}>
+          <ProfileTutor />
+        </DeferredSection>
+
+        <DeferredSection minHeight={350}>
+          <UnivPengajarLps />
+        </DeferredSection>
+
+        <DeferredSection minHeight={400}>
+          <GaleryBelajarSiswa />
+        </DeferredSection>
+
+        <DeferredSection minHeight={350}>
+          <TestimoniWaSlider
+            title={testimoniWaSliderPascaSarjanaData.title}
+            description={testimoniWaSliderPascaSarjanaData.description}
+          />
+        </DeferredSection>
+
+        <DeferredSection minHeight={400}>
+          <SuccessStory />
+        </DeferredSection>
+
+        <DeferredSection minHeight={350}>
+          <TestimoniWaSiswa />
+        </DeferredSection>
+
+        <DeferredSection minHeight={450}>
+          <AllAlumniLpsImage />
+        </DeferredSection>
+
+        <DeferredSection minHeight={450}>
+          <ListSiswaLPS />
+        </DeferredSection>
+
+        <DeferredSection minHeight={350}>
+          <SliderTestimoniSiswa />
+        </DeferredSection>
       </div>
     </>
   );
-};
-
-export default LesPrivatPascaSarjana;
+}

@@ -67,8 +67,7 @@ const FooterNew = () => {
 
           <h3>OFFICE</h3>
           <p className="new-footer-section-alamat">
-            Pesona Khayangan Blok CP No. 4, Depok, Jawa Barat (Lingkungan
-            Pendidikan UI)
+            Jl. Akses UI No.165, Tugu, Kec. Cimanggis, Kota Depok, Jawa Barat
           </p>
 
           <h3>Jam kunjugan visit:</h3>

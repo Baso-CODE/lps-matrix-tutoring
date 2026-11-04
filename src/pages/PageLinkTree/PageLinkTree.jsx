@@ -356,7 +356,10 @@ const PageLinkTree = () => {
             <div className="item-content">
               <MapPin size={20} />
               <div className="item-text">
-                <span>Pesona Khayangan Blok CP No. 4, Depok, Jawa Barat</span>
+                <span>
+                  Jl. Akses UI No.165, Tugu, Kec. Cimanggis, Kota Depok, Jawa
+                  Barat
+                </span>
                 <p>(Lingkungan Pendidikan UI)</p>
               </div>
             </div>

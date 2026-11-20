@@ -1,14 +1,10 @@
+import { buildWhatsAppUrl } from "../../../../../utils/whatsappGreeting";
 import { selectContactCsData } from "../../../../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../../../../lib/hooks";
 import "./PaketBelajarSDSMPSMA.css";
 
 const PaketBelajarSDSMPSMA = () => {
   const contactData = useAppSelector(selectContactCsData);
-
-  const baseUrl =
-    Array.isArray(contactData) && contactData.length > 0
-      ? contactData[0]?.link_cta
-      : "https://wa.me/6282258689993?text=";
 
   const packages = [
     {
@@ -32,9 +28,11 @@ const PaketBelajarSDSMPSMA = () => {
   ];
 
   const handleCallNow = (message) => {
-    if (!baseUrl) return;
+    const finalUrl = buildWhatsAppUrl(contactData, {
+      message: decodeURIComponent(message),
+    });
 
-    const finalUrl = `${baseUrl}${message}`;
+    if (!finalUrl) return;
 
     window.open(finalUrl, "_blank", "noopener,noreferrer");
   };

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { buildWhatsAppUrl } from "../../utils/whatsappGreeting";
 import "./ContactFooter.css";
 
 const ContactFooter = () => {
@@ -10,15 +10,13 @@ const ContactFooter = () => {
     { phone: "6282134093567", label: "0821-3409-3567", name: "Kak Ulya" },
   ];
 
-  const generateWhatsAppUrl = (phone, name) => {
-    const baseUrl = `https://api.whatsapp.com/send?phone=${phone}&text=Halo%20${encodeURIComponent(
-      name
-    )}%20https://apps.lesprivatmasukptn.com/,%20saya%20ingin%20bertanya%20program%20belajar%20untuk:%0A`;
-
-    const message = `Kelas : \nMapel : \nKurikulum : \nWilayah : `.trim();
-
-    return `${baseUrl}${encodeURIComponent(message)}`;
-  };
+  const generateWhatsAppUrl = (phone, name) =>
+    buildWhatsAppUrl(
+      { phone, name },
+      {
+        message: "Saya ingin bertanya mengenai program belajar.\nKelas:\nMapel:\nKurikulum:\nWilayah:",
+      },
+    );
   return (
     <div className="contact-section">
       <h2 className="contact-heading">
@@ -31,9 +29,9 @@ const ContactFooter = () => {
       <ul className="contact-list">
         {contacts.map((contact, index) => (
           <li key={index}>
-            <Link to={generateWhatsAppUrl(contact.phone, contact.name)}>
+            <a href={generateWhatsAppUrl(contact.phone, contact.name) || "#"} target="_blank" rel="noopener noreferrer">
               {contact.label} (CALL/WA)
-            </Link>
+            </a>
           </li>
         ))}
       </ul>

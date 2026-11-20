@@ -1,11 +1,10 @@
+import { buildWhatsAppUrl } from "../../../../../utils/whatsappGreeting";
 import { selectContactCsData } from "../../../../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../../../../lib/hooks";
 import "./PaketBelajarOSN.css";
 
 const PaketBelajarOSN = () => {
   const contactData = useAppSelector(selectContactCsData);
-  const baseUrl = contactData?.link_cta;
-
   const packages = [
     {
       icon: "/images/icon/paket/optimized/silver.webp",
@@ -28,9 +27,11 @@ const PaketBelajarOSN = () => {
   ];
 
   const handleCallNow = (message) => {
-    if (!baseUrl) return;
+    const finalUrl = buildWhatsAppUrl(contactData, {
+      message: decodeURIComponent(message),
+    });
 
-    const finalUrl = `${baseUrl}${message}`;
+    if (!finalUrl) return;
 
     window.open(finalUrl, "_blank", "noopener,noreferrer");
   };

@@ -1,5 +1,6 @@
 import useCSData from "../../hooks/useCSData";
 import useRotatingCS from "../../hooks/useRotatingCS";
+import { buildWhatsAppUrl } from "../../utils/whatsappGreeting";
 import "./FooterNew.css";
 
 const FooterNew = () => {
@@ -9,13 +10,11 @@ const FooterNew = () => {
   const fallbackCS = {
     nama_cs: "Kak Fina",
     phone: "6281311778441",
-    link_cta:
-      "https://api.whatsapp.com/send?phone=6281311778441&text=Halo%20Kak%20Fina,%20saya%20tertarik%20dengan%20program%20belajar%20di%20LPS%20Education.",
   };
 
   const activeCS = selectedCS || fallbackCS;
 
-  // Data admin untuk list di bawah
+  // Data admin untuk daftar kontak
   const admins = [
     {
       name: "Kak Fani",
@@ -31,19 +30,25 @@ const FooterNew = () => {
     },
   ];
 
-  // Function untuk membuat URL WhatsApp pada list admin
+  // ========================================
+  // WHATSAPP URL GENERATOR
+  // ========================================
+
   const generateWhatsAppUrl = (phone, name) => {
-    const baseUrl = `https://api.whatsapp.com/send?phone=${phone}&text=Halo%20${encodeURIComponent(
-      name,
-    )}%20https://apps.lesprivatmasukptn.com/,%20saya%20ingin%20bertanya%20program%20belajar%20untuk:%0A`;
-
-    const message = `Kelas : \nMapel : \nKurikulum : \nWilayah : `.trim();
-
-    return `${baseUrl}${encodeURIComponent(message)}`;
+    return buildWhatsAppUrl(
+      { phone, name },
+      {
+        message:
+          "Saya ingin bertanya mengenai program belajar.\n\nKelas:\nMapel:\nKurikulum:\nWilayah:",
+      },
+    );
   };
 
+  // URL untuk banner WhatsApp dengan rotasi CS
+  const bannerWhatsAppUrl = buildWhatsAppUrl(activeCS);
+
   const handleBannerClick = () => {
-    // Geser ke CS berikutnya saat banner diklik
+    // Rotasi untuk klik berikutnya
     rotateToNext();
   };
 
@@ -83,10 +88,12 @@ const FooterNew = () => {
             {admins.map((admin, index) => (
               <li key={index}>
                 <a
-                  href={generateWhatsAppUrl(admin.phone, admin.name)}
+                  href={generateWhatsAppUrl(admin.phone, admin.name) || "#"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="admin-link">
+                  className="admin-link"
+                  aria-label={`Hubungi ${admin.name} melalui WhatsApp`}
+                  title={`Hubungi ${admin.name}`}>
                   <span className="admin-name">{admin.name}:</span>{" "}
                   {admin.phone}
                 </a>
@@ -190,15 +197,22 @@ const FooterNew = () => {
           </ul>
         </div>
 
-        {/* Bagian Chat Us Now dengan Rotasi CS */}
+        {/* ========================================
+            CHAT US NOW - ROTATING CS
+        ======================================== */}
+
         <div className="new-footer-section">
           <h2>Chat Us Now</h2>
+
           <a
-            href={activeCS.link_cta}
+            href={bannerWhatsAppUrl || "#"}
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleBannerClick}
-            title={`Hubungi ${activeCS.nama_cs || "CS"}`}>
+            title={`Hubungi ${activeCS.nama_cs || activeCS.name || "CS"}`}
+            aria-label={`Konsultasi WhatsApp dengan ${
+              activeCS.nama_cs || activeCS.name || "CS"
+            }`}>
             <img
               loading="lazy"
               src="/images/banner-optimized.webp"

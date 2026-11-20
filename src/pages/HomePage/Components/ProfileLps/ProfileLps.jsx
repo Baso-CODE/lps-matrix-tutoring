@@ -1,3 +1,4 @@
+import { buildWhatsAppUrl } from "../../../../utils/whatsappGreeting";
 import useCSData from "../../../../hooks/useCSData";
 import { useRotatingCS } from "../../../../hooks/useRotatingCS";
 import "./ProfileLps.css";
@@ -8,8 +9,6 @@ const ProfileLps = () => {
 
   const fallbackCS = {
     nama_cs: "Kak Fina",
-    link_cta:
-      "https://api.whatsapp.com/send?phone=6281311778441&text=Halo%20Kak%20Fina,%20saya%20tertarik%20dengan%20program%20belajar%20di%20LPS%20Education.%0A%0A%F0%9F%93%96%20Les%20Privat%20SD%20SMP%20SMA%20SIMAK%20UI%20OSN%20MAHASISWA%20CPNS%20%7C%20LPS%20EDUCATION%E2%9C%A8%0Ahttps%3A%2F%2Fapps.lesprivatmasukptn.com",
   };
 
   const activeCS = selectedCS || fallbackCS;
@@ -56,7 +55,7 @@ const ProfileLps = () => {
 
           <div className="profile-lps-action">
             <a
-              href={activeCS.link_cta}
+              href={buildWhatsAppUrl(activeCS) || "#"}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Konsultasi WhatsApp dengan ${activeCS.nama_cs}`}

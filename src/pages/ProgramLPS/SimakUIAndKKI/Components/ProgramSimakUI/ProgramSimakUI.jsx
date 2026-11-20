@@ -1,3 +1,4 @@
+import { buildWhatsAppUrl } from "../../../../../utils/whatsappGreeting";
 import { useEffect, useState } from "react";
 import { getJumbotronProgram } from "../../../../../api/jumbotron/getJumbotronProgram";
 import { selectContactCsData } from "../../../../../lib/features/contactCsSlice";
@@ -9,7 +10,7 @@ import PropTypes from "prop-types";
 const ProgramSimakUI = ({ city: cityProp }) => {
   const [jumbotron, setJumbotron] = useState(null);
   const contactData = useAppSelector(selectContactCsData);
-  const finalUrl = contactData?.link_cta;
+  const finalUrl = buildWhatsAppUrl(contactData);
 
   const location = useLocation();
   const path = location.pathname;

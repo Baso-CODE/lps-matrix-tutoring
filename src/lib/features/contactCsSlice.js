@@ -1,5 +1,6 @@
 /* eslint-disable no-unused-vars */
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { buildWhatsAppUrl } from "../../utils/whatsappGreeting";
 
 // Data statis contact CS
 const DUMMY_CONTACTS = [
@@ -28,9 +29,11 @@ export const fetchContactCs = createAsyncThunk(
       // Di sini kita arahkan langsung ke wa.me dengan basis nomor dummy.
       const formattedData = {
         name: selectedContact.name,
+        nama_cs: selectedContact.name,
         phone: selectedContact.phone,
+        nomor_hp: selectedContact.phone,
         role: selectedContact.role,
-        link_cta: `https://wa.me/${selectedContact.phone}?text=`,
+        link_cta: buildWhatsAppUrl(selectedContact),
       };
 
       // Mengembalikan array agar kompatibel dengan pengecekan Array.isArray di komponen

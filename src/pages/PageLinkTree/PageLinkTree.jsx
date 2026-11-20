@@ -17,6 +17,7 @@ import {
   Shield,
 } from "lucide-react";
 import { useEffect } from "react";
+import { buildWhatsAppUrl } from "../../utils/whatsappGreeting";
 import "./PageLinkTree.css";
 
 const TiktokIcon = () => (
@@ -37,11 +38,39 @@ const PageLinkTree = () => {
   }, []);
 
   const openWhatsApp = (phoneNumber, message) => {
-    const encodedMessage = encodeURIComponent(message);
-    window.open(
-      `https://wa.me/${phoneNumber}?text=${encodedMessage}`,
-      "_blank",
-    );
+    const contacts = {
+      6281311778441: {
+        name: "Kak Fina",
+        phone: "6281311778441",
+      },
+      6282258689993: {
+        name: "Kak Fani",
+        phone: "6282258689993",
+      },
+      6285774023474: {
+        name: "Kak Ririn",
+        phone: "6285774023474",
+      },
+    };
+
+    const contact = contacts[phoneNumber];
+
+    if (!contact) {
+      console.warn("Nomor WhatsApp belum terdaftar:", phoneNumber);
+      return;
+    }
+
+    // Pertahankan pesan promosi dan informasi asal sosial media.
+    // Hilangkan sapaan umum agar tidak ada dua sapaan.
+    const cleanMessage = message.replace(/^Halo Kak,?\s*/i, "").trim();
+
+    const finalUrl = buildWhatsAppUrl(contact, {
+      message: cleanMessage,
+    });
+
+    if (!finalUrl) return;
+
+    window.open(finalUrl, "_blank", "noopener,noreferrer");
   };
 
   const messageTemplate =
@@ -283,7 +312,7 @@ const PageLinkTree = () => {
             data-aos-delay="200"
             onClick={() =>
               openWhatsApp(
-                "6281311748441",
+                "6281311778441",
                 programMessageTemplateForAdminOnlineClass(),
               )
             }>

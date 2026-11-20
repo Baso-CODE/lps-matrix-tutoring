@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { CircleX, PhoneCall } from "lucide-react";
 import { useEffect, useState } from "react";
+import { buildWhatsAppUrl } from "../../utils/whatsappGreeting";
 import "./FloatingCTA.css";
 
 const DUMMY_CONTACTS = [
@@ -109,10 +110,7 @@ const FloatingCTA = () => {
 
             <ul className="floating-cta-contact-list">
               {dataContact.map((contact) => {
-                const waLink = `https://wa.me/${contact.phone}?text=Halo%20${encodeURIComponent(
-                  contact.name,
-                )},%20saya%20ingin%20konsultasi%20mengenai%20les%20privat.`;
-
+                const waLink = buildWhatsAppUrl(contact);
                 return (
                   <li key={contact.id} className="floating-cta-contact-item">
                     <a

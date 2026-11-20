@@ -1,3 +1,4 @@
+import { buildWhatsAppUrl } from "../../../../../utils/whatsappGreeting";
 import { useEffect, useState } from "react";
 import { getJumbotronProgram } from "../../../../../api/jumbotron/getJumbotronProgram";
 import { selectContactCsData } from "../../../../../lib/features/contactCsSlice";
@@ -7,7 +8,7 @@ import { useLocation } from "react-router-dom";
 import PropTypes from "prop-types";
 const HeroLpsOSN = ({ city: cityProp }) => {
   const contactData = useAppSelector(selectContactCsData);
-  const finalUrl = contactData?.link_cta;
+  const finalUrl = buildWhatsAppUrl(contactData);
   const [jumbotron, setJumbotron] = useState(null);
 
   const location = useLocation();

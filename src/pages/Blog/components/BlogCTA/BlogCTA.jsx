@@ -1,3 +1,4 @@
+import { buildWhatsAppUrl } from "../../../../utils/whatsappGreeting";
 import { useCSData } from "../../../../hooks/useCSData";
 import { useRotatingCS } from "../../../../hooks/useRotatingCS";
 import "./BlogCTA.css";
@@ -27,8 +28,6 @@ const BlogCTA = () => {
 
   const fallbackCS = {
     nama_cs: "Tim LPS Education",
-    link_cta:
-      "https://api.whatsapp.com/send?phone=6281311778441&text=Halo,%20saya%20tertarik%20dengan%20program%20LPS%20Education",
   };
 
   const contactCS = selectedCS || fallbackCS;
@@ -80,7 +79,7 @@ const BlogCTA = () => {
 
           <div className="cta-buttons">
             <a
-              href={contactCS.link_cta}
+              href={buildWhatsAppUrl(contactCS) || "#"}
               className="btn-primary"
               target="_blank"
               rel="noopener noreferrer">

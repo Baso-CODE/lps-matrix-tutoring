@@ -1,4 +1,5 @@
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { buildWhatsAppUrl } from "../../../../utils/whatsappGreeting";
 
 import { selectContactCsData } from "../../../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../../../lib/hooks";
@@ -48,7 +49,7 @@ const TestimoniWaSiswa = ({
       <p className="additional-description-about__testimoni-siswa">
         {formatDescriptionWithHighlight(finalDescription)}{" "}
       </p>
-      <Link to={contactData?.link_cta || "#"}>
+      <a href={buildWhatsAppUrl(contactData) || "#"} target="_blank" rel="noopener noreferrer">
         <img
           loading="lazy"
           className="desktop-image-testimoni"
@@ -61,7 +62,7 @@ const TestimoniWaSiswa = ({
           className="mobile-image-testimoni"
           alt={altText}
         />
-      </Link>
+      </a>
     </div>
   );
 };

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { selectContactCsData } from "../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../lib/hooks";
+import { buildWhatsAppUrl } from "../../utils/whatsappGreeting";
 import "./HeadingLPSProgramDynamic.css";
 
 const HeadingLPSProgramDynamic = ({
@@ -17,7 +18,6 @@ const HeadingLPSProgramDynamic = ({
   city,
 }) => {
   const contactData = useAppSelector(selectContactCsData);
-  const finalUrl = contactData?.link_cta;
 
   const location = useLocation();
   const path = location.pathname;
@@ -175,6 +175,8 @@ const HeadingLPSProgramDynamic = ({
             type="button"
             className="btn-learn-more-program"
             onClick={() => {
+              const finalUrl = buildWhatsAppUrl(contactData);
+
               if (finalUrl) {
                 window.open(finalUrl, "_blank", "noopener,noreferrer");
               }

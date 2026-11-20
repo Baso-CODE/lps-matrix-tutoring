@@ -1,3 +1,4 @@
+import { buildWhatsAppUrl } from "../../../../../utils/whatsappGreeting";
 import PropTypes from "prop-types";
 import { useLocation } from "react-router-dom";
 import { selectContactCsData } from "../../../../../lib/features/contactCsSlice";
@@ -6,7 +7,7 @@ import "./TKAHeader.css";
 
 const TKAHeader = ({ city: cityProp }) => {
   const contactData = useAppSelector(selectContactCsData);
-  const finalUrl = contactData?.link_cta;
+  const finalUrl = buildWhatsAppUrl(contactData);
 
   const location = useLocation();
   const path = location.pathname;

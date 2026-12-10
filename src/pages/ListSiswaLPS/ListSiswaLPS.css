@@ -1,117 +1,705 @@
-/* ListSiswaLPS.css */
+/* =========================================
+   ALUMNI LPS EDUCATION
+   LIQUID GLASS ORANGE
+========================================= */
 
 .parent-table-student {
+  --alumni-orange: #f76300;
+  --alumni-navy: #263c80;
+  --alumni-text: #334155;
+  --alumni-muted: #64748b;
+  --alumni-border: rgba(222, 183, 141, 0.45);
+
+  position: relative;
   display: flex;
-  justify-content: center; /* Memusatkan item di sepanjang sumbu utama (vertikal untuk kolom) */
   flex-direction: column;
-  /* align-items: center; telah dihapus di perbaikan sebelumnya, yang benar */
-  margin-top: 11vh;
-  margin-bottom: 10vh;
-}
-
-.student-table {
   width: 100%;
-  margin: auto;
-  border-collapse: collapse;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  background-color: #fff;
+  min-width: 0;
+  margin-top: 7vh;
+  margin-bottom: 7vh;
 }
 
-/* Header Row */
-.student-table thead {
-  background-color: #f76300;
-  color: white;
+.parent-table-student *,
+.parent-table-student *::before,
+.parent-table-student *::after {
+  box-sizing: border-box;
 }
 
-.student-table th {
-  padding: 12px 15px;
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.parent-table-student .lps-alumni-heading {
+  margin-bottom: 23px;
+}
+
+.parent-table-student .lps-alumni-eyebrow {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: #a85a12;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+}
+
+.parent-table-student .main-title-list-student {
+  margin: 0;
+  color: var(--color-gray-darker, #263c80);
+  font-family: inherit;
+  font-size: clamp(21px, 2.5vw, 30px);
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
   text-align: left;
-}
-
-/* Table Body */
-.student-table tbody tr:nth-child(odd) {
-  background-color: #f9f9f9;
-}
-
-.student-table tbody tr:nth-child(even) {
-  background-color: #f7eee6;
-}
-
-.student-table td {
-  padding: 12px 15px;
-  text-align: left;
-  font-size: 0.9rem;
-}
-
-.main-title-list-student {
-  text-align: start;
   text-transform: uppercase;
-  font-size: 1.2rem;
-  color: var(--color-gray-darker);
-  font-family:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
-}
-.child-title-list-student {
-  font-size: 1.1rem;
-  text-align: start;
-  margin-bottom: 2rem;
-}
-.child-title-list-student_bottom {
-  font-size: 1.1rem;
-  text-align: start;
-  width: 100%;
-  max-width: 1200px;
-  margin-top: 2rem;
 }
 
-/* Responsive design */
-@media screen and (max-width: 768px) {
-  .student-table th,
-  .student-table td {
-    padding: 8px 10px;
+.parent-table-student .child-title-list-student {
+  max-width: 850px;
+  margin: 10px 0 0;
+  color: var(--color-gray-dark, #475569);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: left;
+}
+
+/* =========================================
+   MAIN LIQUID GLASS CARD
+========================================= */
+
+.parent-table-student .lps-alumni-glass-card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid var(--alumni-border);
+  border-radius: 25px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 252, 247, 0.92) 55%,
+    rgba(255, 238, 216, 0.78) 100%
+  );
+
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+
+  box-shadow:
+    0 12px 35px rgba(114, 73, 30, 0.08),
+    0 3px 10px rgba(114, 73, 30, 0.03),
+    inset 0 2px 3px rgba(255, 255, 255, 1),
+    inset 0 -2px 3px rgba(247, 99, 0, 0.05);
+}
+
+/* Pantulan kaca */
+
+.parent-table-student .lps-alumni-glass-card::before {
+  content: "";
+  position: absolute;
+  top: -100px;
+  left: -70px;
+  z-index: -1;
+  width: 320px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 196, 123, 0.22),
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
+.parent-table-student .lps-alumni-glass-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+  pointer-events: none;
+}
+
+/* =========================================
+   SEARCH BAR - LIQUID GLASS
+========================================= */
+
+.parent-table-student .lps-alumni-toolbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.parent-table-student .lps-alumni-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+  min-height: 49px;
+  padding: 0 16px;
+  border: 1px solid rgba(222, 183, 141, 0.55);
+  border-radius: 100px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.98),
+    rgba(255, 245, 231, 0.72)
+  );
+
+  box-shadow:
+    0 4px 12px rgba(114, 73, 30, 0.04),
+    inset 0 2px 3px rgba(255, 255, 255, 1);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.parent-table-student .lps-alumni-search:focus-within {
+  border-color: #f39a3d;
+
+  box-shadow:
+    0 0 0 4px rgba(247, 99, 0, 0.09),
+    inset 0 2px 3px rgba(255, 255, 255, 1);
+}
+
+.parent-table-student .lps-alumni-search-icon {
+  flex-shrink: 0;
+  color: #b86b20;
+}
+
+.parent-table-student .lps-alumni-search-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 47px;
+  margin: 0;
+  padding: 10px 0;
+  outline: none;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--alumni-text);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.parent-table-student .lps-alumni-search-input::placeholder {
+  color: #7c8796;
+  opacity: 1;
+}
+
+/* Sembunyikan tombol clear bawaan browser */
+
+.parent-table-student .lps-alumni-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+/* Clear search button */
+
+.parent-table-student .lps-alumni-clear-search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  border: 1px solid rgba(222, 183, 141, 0.4);
+  border-radius: 50%;
+
+  background: linear-gradient(145deg, #ffffff, #ffe7ce);
+
+  color: #a85a12;
+  cursor: pointer;
+}
+
+/* =========================================
+   TABLE INFORMATION
+========================================= */
+
+.parent-table-student .lps-alumni-information {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 0 3px;
+}
+
+.parent-table-student .lps-alumni-count {
+  margin: 0;
+  color: var(--alumni-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.parent-table-student .lps-alumni-count strong {
+  color: #a94d00;
+  font-weight: 700;
+}
+
+.parent-table-student .lps-alumni-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #a85a12;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================
+   SCROLLABLE TABLE
+
+   Tinggi tabel dibatasi agar section tidak
+   terlalu panjang meskipun data sangat banyak.
+========================================= */
+
+.parent-table-student .lps-alumni-table-scroll {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+
+  max-height: 460px;
+  max-height: min(460px, 65dvh);
+
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  border: 1px solid rgba(222, 183, 141, 0.45);
+  border-radius: 15px;
+
+  background: #ffffff;
+
+  scrollbar-width: thin;
+  scrollbar-color: #e6ad73 #fff3e6;
+}
+
+/* =========================================
+   CUSTOM SCROLLBAR
+========================================= */
+
+.parent-table-student .lps-alumni-table-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.parent-table-student .lps-alumni-table-scroll::-webkit-scrollbar-track {
+  background: #fff3e6;
+}
+
+.parent-table-student .lps-alumni-table-scroll::-webkit-scrollbar-thumb {
+  border: 1px solid #fff3e6;
+  border-radius: 100px;
+  background: linear-gradient(180deg, #ffc78d, #e99b52);
+}
+
+.parent-table-student .lps-alumni-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: #e88a36;
+}
+
+/* =========================================
+   TABLE BASE
+========================================= */
+
+.parent-table-student .student-table {
+  width: 100%;
+  min-width: 620px;
+  margin: 0;
+  border: none;
+  border-collapse: separate;
+  border-spacing: 0;
+  box-shadow: none;
+  background: transparent;
+  text-align: left;
+}
+
+.parent-table-student .student-table th,
+.parent-table-student .student-table td {
+  text-align: left;
+}
+
+/* =========================================
+   STICKY ORANGE TABLE HEADER
+========================================= */
+
+.parent-table-student .student-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+
+  padding: 15px 17px;
+  border: none;
+  border-bottom: 1px solid #c65000;
+
+  background: linear-gradient(180deg, #e76b16 0%, #c95300 100%);
+
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Lebar kolom */
+
+.parent-table-student .student-table thead th:nth-child(1) {
+  width: 7%;
+  text-align: center;
+}
+
+.parent-table-student .student-table thead th:nth-child(2) {
+  width: 28%;
+}
+
+.parent-table-student .student-table thead th:nth-child(3) {
+  width: 30%;
+}
+
+.parent-table-student .student-table thead th:nth-child(4) {
+  width: 35%;
+}
+
+/* =========================================
+   TABLE BODY
+========================================= */
+
+.parent-table-student .student-table tbody td {
+  padding: 13px 17px;
+  border: none;
+  border-bottom: 1px solid #f0e5d9;
+  color: var(--alumni-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.65;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+
+  transition: background-color 0.2s ease;
+}
+
+/* Zebra rows */
+
+.parent-table-student .student-table tbody tr:nth-child(odd) td {
+  background-color: #ffffff;
+}
+
+.parent-table-student .student-table tbody tr:nth-child(even) td {
+  background-color: #fff5e9;
+}
+
+.parent-table-student .student-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Nomor */
+
+.parent-table-student .student-table .lps-alumni-number {
+  color: var(--alumni-muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* Nama siswa */
+
+.parent-table-student .student-table .lps-alumni-name {
+  color: var(--alumni-navy);
+  font-weight: 650;
+}
+
+/* Jurusan dan PTN */
+
+.parent-table-student .student-table .lps-alumni-major {
+  font-weight: 500;
+}
+
+/* Hover row */
+
+@media (hover: hover) {
+  .parent-table-student .student-table tbody tr:hover td {
+    background-color: #ffead2;
   }
+}
+
+/* =========================================
+   EMPTY SEARCH STATE
+========================================= */
+
+.parent-table-student .student-table .lps-alumni-empty-cell {
+  padding: 0;
+}
+
+.parent-table-student .lps-alumni-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 230px;
+  padding: 30px 15px;
+  text-align: center;
+}
+
+.parent-table-student .lps-alumni-empty svg {
+  color: #bc9165;
+}
+
+.parent-table-student .lps-alumni-empty strong {
+  color: var(--alumni-navy);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.parent-table-student .lps-alumni-empty p {
+  max-width: 350px;
+  margin: 0;
+  color: var(--alumni-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.parent-table-student .lps-alumni-reset-button {
+  margin-top: 5px;
+  padding: 9px 18px;
+  border: 1px solid #ebc19a;
+  border-radius: 100px;
+
+  background: linear-gradient(145deg, #fff8ee, #ffdab4);
+
+  box-shadow:
+    0 4px 12px rgba(247, 99, 0, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 1);
+
+  color: #a94d00;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* =========================================
+   SCROLL INFORMATION
+========================================= */
+
+.parent-table-student .lps-alumni-scroll-information {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 15px;
+  color: var(--alumni-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.parent-table-student .lps-alumni-scroll-information svg {
+  flex-shrink: 0;
+  color: #b97732;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.parent-table-student button:focus-visible,
+.parent-table-student .lps-alumni-table-scroll:focus-visible {
+  outline: 2px solid #f39a3d;
+  outline-offset: 2px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .parent-table-student .child-title-list-student {
+    font-size: 14.5px;
+  }
+
+  .parent-table-student .lps-alumni-glass-card {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .parent-table-student .lps-alumni-table-scroll {
+    max-height: 420px;
+    max-height: min(420px, 65dvh);
+  }
+
+  .parent-table-student .student-table thead th,
+  .parent-table-student .student-table tbody td {
+    padding: 12px 13px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
   .parent-table-student {
     margin-top: 5vh;
     margin-bottom: 5vh;
   }
 
-  .student-table {
-    border: 0;
-    /* margin: 10px auto; */
-    width: 100%;
-    max-width: none;
+  .parent-table-student .lps-alumni-heading {
+    margin-bottom: 17px;
   }
 
-  .student-table th,
-  .student-table td {
-    font-size: 14px;
+  .parent-table-student .lps-alumni-eyebrow {
+    font-size: 9px;
   }
-  .main-title-list-student {
-    font-size: 1.1rem;
+
+  .parent-table-student .main-title-list-student {
+    font-size: 21px;
+    letter-spacing: -0.3px;
   }
-  .child-title-list-student {
-    font-size: 13px;
-    text-align: start;
+
+  .parent-table-student .child-title-list-student {
+    margin-top: 8px;
+    font-size: 13.5px;
+    line-height: 1.7;
   }
-  .child-title-list-student_bottom {
-    font-size: 13px;
-    text-align: left; /* Tetap rata kiri */
-    max-width: 90%; /* Sesuaikan max-width untuk mobile */
+
+  .parent-table-student .lps-alumni-glass-card {
+    padding: 11px;
+    border-radius: 19px;
+  }
+
+  .parent-table-student .lps-alumni-toolbar {
+    margin-bottom: 11px;
+  }
+
+  .parent-table-student .lps-alumni-search {
+    gap: 8px;
+    min-height: 45px;
+    padding: 0 12px;
+  }
+
+  /* Mencegah auto zoom input pada iPhone */
+
+  .parent-table-student .lps-alumni-search-input {
+    min-height: 43px;
+    font-size: 16px;
+  }
+
+  .parent-table-student .lps-alumni-search-input::placeholder {
+    font-size: 12px;
+  }
+
+  .parent-table-student .lps-alumni-search-icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .parent-table-student .lps-alumni-information {
+    margin-bottom: 10px;
+    padding: 0 2px;
+  }
+
+  .parent-table-student .lps-alumni-count {
+    font-size: 11px;
+  }
+
+  .parent-table-student .lps-alumni-label {
+    display: none;
+  }
+
+  /* Scroll horizontal hanya di dalam tabel */
+
+  .parent-table-student .lps-alumni-table-scroll {
+    max-height: 360px;
+    max-height: min(360px, 60dvh);
+    border-radius: 12px;
+  }
+
+  .parent-table-student .student-table {
+    min-width: 560px;
+  }
+
+  .parent-table-student .student-table thead th {
+    padding: 12px 10px;
+    font-size: 11px;
+  }
+
+  .parent-table-student .student-table tbody td {
+    padding: 11px 10px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .parent-table-student .student-table .lps-alumni-number {
+    font-size: 11px;
+  }
+
+  .parent-table-student .lps-alumni-scroll-information {
+    margin-top: 11px;
+    font-size: 10px;
   }
 }
 
-@media screen and (max-width: 480px) {
-  .student-table th,
-  .student-table td {
-    padding: 5px 8px;
-    font-size: 11px;
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 375px) {
+  .parent-table-student .main-title-list-student {
+    font-size: 19px;
   }
-  .child-title-list-student_bottom {
-    font-size: 0.9rem;
+
+  .parent-table-student .child-title-list-student {
+    font-size: 13px;
+  }
+
+  .parent-table-student .lps-alumni-glass-card {
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  .parent-table-student .lps-alumni-table-scroll {
+    max-height: 320px;
+    max-height: min(320px, 60dvh);
+  }
+}
+
+/* =========================================
+   BROWSER FALLBACK
+========================================= */
+
+@supports not (
+  (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))
+) {
+  .parent-table-student .lps-alumni-glass-card {
+    background: linear-gradient(145deg, #ffffff, #fff2e1);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .parent-table-student *,
+  .parent-table-student *::before,
+  .parent-table-student *::after {
+    transition: none !important;
   }
 }

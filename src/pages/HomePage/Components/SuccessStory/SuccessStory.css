@@ -1,135 +1,788 @@
-/* Container */
+/* =========================================
+   SUCCESS STORY - LIQUID GLASS
+   LPS EDUCATION
+========================================= */
+
 .container-succes-story-home {
+  --ss-orange: var(--color-orange-default, #f76300);
+  --ss-navy: #263c80;
+  --ss-text: #334155;
+  --ss-muted: #64748b;
+  --ss-glass-background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.98),
+    rgba(255, 235, 211, 0.75)
+  );
+  --ss-glass-shadow:
+    0 5px 15px rgba(114, 73, 30, 0.09), inset 0 2px 3px rgba(255, 255, 255, 1),
+    inset 0 -1px 3px rgba(247, 99, 0, 0.06);
+
+  position: relative;
+  width: 100%;
+  min-width: 0;
   margin-top: 5vh;
   margin-bottom: 5vh;
 }
 
-.success-story-header {
+.container-succes-story-home *,
+.container-succes-story-home *::before,
+.container-succes-story-home *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.container-succes-story-home .success-story-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 15px;
 }
 
-/* Title and Text Container */
-.success-story-title-container {
+.container-succes-story-home .success-story-title-container {
   display: flex;
-  align-items: center;
-  gap: 1.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
 }
 
-@media (min-width: 768px) {
-  .success-story-title-container {
-    gap: 2.5rem;
-  }
-}
-
-/* Title Styling */
-.success-story-title {
-  font-size: 1.2rem;
-  text-transform: uppercase;
+.container-succes-story-home .ss-eyebrow {
+  color: #a85a12;
+  font-size: 10px;
   font-weight: 700;
-  color: var(--color-gray-darker);
-  font-family:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
+  line-height: 1.5;
+  letter-spacing: 0.07em;
 }
 
-@media (min-width: 1024px) {
-  .success-story-title {
-    font-size: 1.4rem;
-  }
+.container-succes-story-home .success-story-title {
+  margin: 0;
+  color: var(--color-gray-darker, #263c80);
+  font-family: inherit;
+  font-size: clamp(21px, 2.5vw, 30px);
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
 }
 
-/* Description Text */
-.success-story-description {
-  display: none;
-  max-width: 78%;
-  color: var(--color-gray-dark);
-
-  font-weight: 500;
+.container-succes-story-home .success-story-description {
+  display: block;
+  max-width: 850px;
+  margin: 14px 0 0;
+  color: var(--color-gray-dark, #475569);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.8;
 }
 
-@media (min-width: 768px) {
-  .success-story-description {
-    display: block;
-  }
-}
+/* =========================================
+   SHARED LIQUID GLASS CONTROLS
+========================================= */
 
-/* Button Styling */
-.success-story-button {
-  display: inline-block;
-  border-radius: 0.5rem;
-  background-color: var(--color-orange-default); /* Oranye utama untuk tombol */
-  padding: 0.5rem 1rem;
-  text-align: center;
+.container-succes-story-home .success-story-button,
+.container-succes-story-home .ss-nav-button,
+.container-succes-story-home .ss-lightbox-control {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0;
+  border: 1px solid rgba(225, 182, 135, 0.55);
+  border-radius: 100px;
+  background: var(--ss-glass-background);
+  box-shadow: var(--ss-glass-shadow);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  color: #ad590c;
+  font-family: inherit;
+  cursor: pointer;
   text-decoration: none;
-  font-size: 0.875rem;
-  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
 
-  color: var(--color-gray-lightest); /* Putih keabu-abuan untuk teks tombol */
+/* Refleksi kaca ala iPhone */
+
+.container-succes-story-home .success-story-button::before,
+.container-succes-story-home .ss-nav-button::before,
+.container-succes-story-home .ss-lightbox-control::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 10%;
+  right: 10%;
+  height: 43%;
+  z-index: -1;
+  border-radius: 100px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), transparent);
+  pointer-events: none;
+}
+
+/* Lucide React SVG */
+
+.container-succes-story-home svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   MORE BUTTON
+========================================= */
+
+.container-succes-story-home .success-story-button {
+  gap: 8px;
+  min-height: 43px;
+  padding: 10px 21px;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+/* =========================================
+   SWIPER GALLERY
+========================================= */
+
+.container-succes-story-home .ss-slider-container {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  margin-top: 22px;
+}
+
+.container-succes-story-home .ss-swiper {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 2px 12px;
+}
+
+.container-succes-story-home .ss-swiper .swiper-slide {
+  height: auto;
+  min-width: 0;
+}
+
+/* =========================================
+   COMPACT LIQUID GLASS CARD
+========================================= */
+
+.container-succes-story-home .ss-glass-card {
+  position: relative;
+  width: 100%;
+  padding: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(225, 190, 151, 0.55);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff, #fff5e8);
+  box-shadow:
+    0 4px 12px rgba(69, 46, 23, 0.07),
+    inset 0 1px 2px rgba(255, 255, 255, 1);
+}
+
+/* =========================================
+   IMAGE - ORIGINAL RATIO
+========================================= */
+
+.container-succes-story-home .ss-image-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
   border: none;
-  transition: background-color 0.1s ease;
+  border-radius: 13px;
+  background: transparent;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.success-story-button:hover {
-  background-color: var(
-    --color-orange-dark
-  ); /* Oranye lebih gelap untuk hover */
-}
-
-.success-story-button:focus-visible {
-  outline: none;
-  /* Menggunakan oranye terang untuk fokus, atau orange-light jika ingin lebih menonjol */
-  box-shadow: 0 0 0 2px var(--color-orange-light);
-}
-
-.success-story-button:active {
-  /* Menggunakan abu-abu ringan untuk active state (saat ditekan) */
-  background-color: var(--color-gray-lighter);
-  color: var(
-    --color-orange-default
-  ); /* Kembalikan warna teks ke oranye saat aktif */
-}
-
-@media (min-width: 768px) {
-  .success-story-button {
-    padding: 0.75rem 2rem;
-    font-size: 1rem;
-  }
-}
-
-/* Gallery Container */
-.success-story-gallery {
-  display: grid;
-  gap: 1.3rem;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-  grid-template-columns: repeat(3, 1fr);
-}
-
-/* Display 1 column on small screens, 2 columns on medium and larger screens */
-@media (min-width: 768px) {
-  .success-story-gallery {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* Image Styling */
-.success-story-image {
+.container-succes-story-home .success-story-image {
+  display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
-  object-fit: cover;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  padding: 0;
+  border-radius: inherit;
+  object-fit: contain;
+  object-position: center;
+  background: #ffffff;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-@media (max-width: 480px) {
-  .success-story-gallery {
-    gap: 0.8rem;
-    grid-template-columns: repeat(2, 1fr);
+/* =========================================
+   EXPAND BUTTON - GLASS OVERLAY
+========================================= */
+
+.container-succes-story-home .ss-expand-button {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.13),
+    inset 0 1px 3px rgba(255, 255, 255, 1);
+  color: #a94d00;
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+
+/* =========================================
+   CUSTOM CAROUSEL NAVIGATION
+========================================= */
+
+.container-succes-story-home .ss-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.container-succes-story-home .ss-nav-button {
+  width: 45px;
+  height: 45px;
+  padding: 0;
+}
+
+.container-succes-story-home .ss-nav-next {
+  background: linear-gradient(145deg, #fff5e8, #ffdab0);
+}
+
+/* =========================================
+   LIQUID GLASS PAGINATION
+========================================= */
+
+.container-succes-story-home .ss-pagination {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 145px;
+  min-height: 45px;
+  padding: 9px 20px;
+  border: 1px solid rgba(225, 182, 135, 0.45);
+  border-radius: 100px;
+  background: var(--ss-glass-background);
+  box-shadow: var(--ss-glass-shadow);
+}
+
+.container-succes-story-home .ss-pagination-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ss-muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.container-succes-story-home .ss-pagination-number strong {
+  color: #b75a07;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.container-succes-story-home .ss-progress-track {
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 100px;
+  background: rgba(213, 168, 119, 0.2);
+}
+
+.container-succes-story-home .ss-progress-bar {
+  height: 100%;
+  min-width: 4px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f76300, #ffbb62);
+  transition: width 0.3s ease;
+}
+
+/* =========================================
+   SLIDER INFORMATION
+========================================= */
+
+.container-succes-story-home .ss-slider-information {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: var(--ss-muted);
+  text-align: center;
+}
+
+.container-succes-story-home .ss-slider-information svg {
+  color: #b97732;
+}
+
+.container-succes-story-home .ss-slider-information p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   COMPACT LIGHTBOX POPUP
+========================================= */
+
+.container-succes-story-home .ss-lightbox {
+  position: fixed;
+  inset: 0;
+
+  /* Lebar popup mengikuti ruang untuk poster persegi. */
+
+  width: min(690px, calc(100vw - 28px), max(260px, calc(100vh - 148px)));
+
+  width: min(690px, calc(100vw - 28px), max(260px, calc(100dvh - 148px)));
+
+  max-width: none;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 25px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.98),
+    rgba(255, 248, 238, 0.94)
+  );
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.28),
+    inset 0 2px 3px rgba(255, 255, 255, 1);
+
+  color: var(--ss-text);
+}
+
+.container-succes-story-home .ss-lightbox:not([open]) {
+  display: none;
+}
+
+.container-succes-story-home .ss-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  animation: ssLightboxAppear 0.22s ease both;
+}
+
+/* Background belakang popup */
+
+.container-succes-story-home .ss-lightbox::backdrop {
+  background: rgba(17, 24, 39, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* =========================================
+   LIGHTBOX CONTENT
+========================================= */
+
+.container-succes-story-home .ss-lightbox-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(100vh - 26px);
+  max-height: calc(100dvh - 26px);
+  padding: 10px;
+}
+
+/* =========================================
+   POPUP HEADER
+========================================= */
+
+.container-succes-story-home .ss-lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 10px;
+  padding: 3px 4px 12px;
+}
+
+.container-succes-story-home .ss-lightbox-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  text-align: left;
+}
+
+.container-succes-story-home .ss-lightbox-heading h3 {
+  margin: 0;
+  color: var(--ss-navy);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.container-succes-story-home .ss-lightbox-heading > span {
+  color: var(--ss-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.container-succes-story-home .ss-lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================================
+   POPUP IMAGE - TANPA RUANG ABU-ABU
+========================================= */
+
+.container-succes-story-home .ss-lightbox-image-stage {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  background: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: #d4b38e transparent;
+}
+
+.container-succes-story-home .ss-lightbox-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border-radius: inherit;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* =========================================
+   ZOOM MODE
+========================================= */
+
+.container-succes-story-home
+  .ss-lightbox-image-stage.is-zoomed
+  .ss-lightbox-image {
+  width: 180%;
+  max-width: none;
+  max-height: none;
+  height: auto;
+  border-radius: 0;
+  cursor: zoom-out;
+}
+
+.container-succes-story-home .ss-lightbox-image-stage.is-zoomed {
+  max-height: 68vh;
+  max-height: 68dvh;
+  overflow: auto;
+}
+
+/* =========================================
+   POPUP CONTROL BUTTONS
+========================================= */
+
+.container-succes-story-home .ss-lightbox-control {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+}
+
+.container-succes-story-home .ss-close-button {
+  color: #ad590c;
+  background: linear-gradient(145deg, #fff8ee, #ffd9af);
+}
+
+.container-succes-story-home .ss-lightbox-control:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   POPUP FOOTER
+========================================= */
+
+.container-succes-story-home .ss-lightbox-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 12px;
+  padding: 12px 0 2px;
+}
+
+.container-succes-story-home .ss-lightbox-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 110px;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid rgba(225, 182, 135, 0.45);
+  border-radius: 100px;
+  background: var(--ss-glass-background);
+  box-shadow: var(--ss-glass-shadow);
+  color: var(--ss-muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.container-succes-story-home .ss-lightbox-counter strong {
+  color: #b75a07;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+/* =========================================
+   HOVER INTERACTION
+========================================= */
+
+@media (hover: hover) {
+  .container-succes-story-home .success-story-button:hover,
+  .container-succes-story-home .ss-nav-button:hover,
+  .container-succes-story-home .ss-lightbox-control:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: linear-gradient(145deg, #fff8ef, #ffd5a6);
+    box-shadow:
+      0 7px 16px rgba(114, 73, 30, 0.14),
+      inset 0 2px 3px rgba(255, 255, 255, 1);
+  }
+
+  .container-succes-story-home .ss-image-button:hover .ss-expand-button {
+    transform: scale(1.08);
+  }
+}
+
+.container-succes-story-home .success-story-button:active,
+.container-succes-story-home .ss-nav-button:active,
+.container-succes-story-home .ss-lightbox-control:active {
+  transform: scale(0.95);
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.container-succes-story-home button:focus-visible,
+.container-succes-story-home a:focus-visible,
+.container-succes-story-home .ss-lightbox-image-stage:focus-visible {
+  outline: 2px solid #f39a3d;
+  outline-offset: -3px;
+}
+
+@keyframes ssLightboxAppear {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .container-succes-story-home .success-story-description {
+    font-size: 14.5px;
+  }
+
+  .container-succes-story-home .ss-glass-card {
+    border-radius: 16px;
+  }
+
+  .container-succes-story-home .ss-image-button {
+    border-radius: 11px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .container-succes-story-home .success-story-header {
+    gap: 10px;
+  }
+
+  .container-succes-story-home .success-story-title {
+    font-size: 21px;
+    letter-spacing: -0.3px;
+  }
+
+  .container-succes-story-home .ss-eyebrow {
+    font-size: 9px;
+  }
+
+  .container-succes-story-home .success-story-description {
+    margin-top: 12px;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+
+  .container-succes-story-home .success-story-button {
+    min-height: 37px;
+    gap: 5px;
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .container-succes-story-home .success-story-button svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .container-succes-story-home .ss-slider-container {
+    margin-top: 16px;
+  }
+
+  .container-succes-story-home .ss-glass-card {
+    padding: 3px;
+    border-radius: 14px;
+  }
+
+  .container-succes-story-home .ss-image-button {
+    border-radius: 10px;
+  }
+
+  .container-succes-story-home .ss-expand-button {
+    right: 7px;
+    bottom: 7px;
+    width: 33px;
+    height: 33px;
+  }
+
+  .container-succes-story-home .ss-expand-button svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .container-succes-story-home .ss-navigation {
+    gap: 10px;
+    margin-top: 5px;
+  }
+
+  .container-succes-story-home .ss-nav-button {
+    width: 42px;
+    height: 42px;
+  }
+
+  .container-succes-story-home .ss-pagination {
+    width: 125px;
+    min-height: 42px;
+    padding: 8px 16px;
+  }
+
+  .container-succes-story-home .ss-slider-information p {
+    font-size: 11px;
+  }
+
+  /* POPUP MOBILE */
+
+  .container-succes-story-home .ss-lightbox {
+    border-radius: 20px;
+  }
+
+  .container-succes-story-home .ss-lightbox-content {
+    padding: 7px;
+  }
+
+  .container-succes-story-home .ss-lightbox-header {
+    padding: 4px 3px 10px;
+  }
+
+  .container-succes-story-home .ss-lightbox-heading h3 {
+    font-size: 15px;
+  }
+
+  .container-succes-story-home .ss-lightbox-actions {
+    gap: 6px;
+  }
+
+  .container-succes-story-home .ss-lightbox-control {
+    width: 39px;
+    height: 39px;
+  }
+
+  .container-succes-story-home .ss-lightbox-control svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .container-succes-story-home .ss-lightbox-image-stage {
+    border-radius: 12px;
+  }
+
+  .container-succes-story-home .ss-lightbox-footer {
+    gap: 10px;
+    padding-top: 10px;
+  }
+
+  .container-succes-story-home .ss-lightbox-counter {
+    min-width: 100px;
+    min-height: 39px;
+  }
+}
+
+@media (max-width: 375px) {
+  .container-succes-story-home .success-story-title {
+    font-size: 19px;
+  }
+
+  .container-succes-story-home .success-story-description {
+    font-size: 13px;
+  }
+
+  .container-succes-story-home .success-story-button {
+    padding: 8px 12px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .container-succes-story-home *,
+  .container-succes-story-home *::before,
+  .container-succes-story-home *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

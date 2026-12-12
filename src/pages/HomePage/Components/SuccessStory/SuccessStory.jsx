@@ -12,10 +12,10 @@ import PropTypes from "prop-types";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
+import "swiper/css";
 import { A11y } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-
-import "swiper/css";
+import "./SuccessStory.css";
 const successStories = [
   { image: "/images/success-story/testimoni-1.webp" },
   { image: "/images/success-story/testimoni-2.webp" },

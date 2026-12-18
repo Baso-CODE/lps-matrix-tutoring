@@ -1,9 +1,9 @@
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { Helmet } from "react-helmet-async";
 import { useParams } from "react-router-dom";
 import HeadingLPSProgramDynamic from "../../../../components/HeadingLPSProgramDynamic/HeadingLPSProgramDynamic";
-import LazySection from "../../../../components/LazySection/LazySection";
 import { galleryBelajarSiswaUTBK } from "../../../../helpers/DummyData/UTBK/utbk_dummyData";
+import DeferredSection from "../../../../components/DeferredSection/DeferredSection";
 
 const TigaJalurMasukPTN = lazy(
   () => import("../Components/TigaJalurMasukPTN/TigaJalurMasukPTN"),
@@ -65,12 +65,6 @@ const ListSiswaLPS = lazy(() => import("../../../ListSiswaLPS/ListSiswaLPS"));
 const SliderTestimoniSiswa = lazy(
   () =>
     import("../../../../components/SliderTestimoniSiswa/SliderTestimoniSiswa"),
-);
-
-const DeferredSection = ({ children, minHeight = 350 }) => (
-  <LazySection minHeight={minHeight} rootMargin="300px 0px">
-    <Suspense fallback={null}>{children}</Suspense>
-  </LazySection>
 );
 
 const BASE_URL = "https://apps.lesprivatmasukptn.com";

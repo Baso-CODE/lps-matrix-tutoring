@@ -7,6 +7,7 @@ import { selectContactCsData } from "../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../lib/hooks";
 import { buildWhatsAppUrl } from "../../utils/whatsappGreeting";
 import "./HeadingLPSProgramDynamic.css";
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 const HeadingLPSProgramDynamic = ({
   programName,
@@ -142,7 +143,7 @@ const HeadingLPSProgramDynamic = ({
                   key={index}
                   className="child-paragraf-hero-program"
                   dangerouslySetInnerHTML={{
-                    __html: paragraph,
+                    __html: sanitizeHtml(paragraph),
                   }}
                 />
               ))
@@ -180,7 +181,8 @@ const HeadingLPSProgramDynamic = ({
               if (finalUrl) {
                 window.open(finalUrl, "_blank", "noopener,noreferrer");
               }
-            }}>
+            }}
+          >
             <span className="program-button-specular" aria-hidden="true" />
 
             <span>Konsultasi Sekarang</span>

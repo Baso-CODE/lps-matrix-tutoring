@@ -1,8 +1,8 @@
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { Helmet } from "react-helmet-async";
 import HeadingLPSProgramDynamic from "../../../components/HeadingLPSProgramDynamic/HeadingLPSProgramDynamic";
-import LazySection from "../../../components/LazySection/LazySection";
 import "./LesPrivatTKA.css";
+import DeferredSection from "../../../components/DeferredSection/DeferredSection";
 
 const StudentChallenge = lazy(
   () => import("./Components/StudentChallenge/StudentChallenge"),
@@ -46,12 +46,6 @@ const AllAlumniLpsImage = lazy(
 const ListSiswaLPS = lazy(() => import("../../ListSiswaLPS/ListSiswaLPS"));
 const SliderTestimoniSiswa = lazy(
   () => import("../../../components/SliderTestimoniSiswa/SliderTestimoniSiswa"),
-);
-
-const DeferredSection = ({ children, minHeight = 350 }) => (
-  <LazySection minHeight={minHeight} rootMargin="300px 0px">
-    <Suspense fallback={null}>{children}</Suspense>
-  </LazySection>
 );
 
 const BASE_URL = "https://apps.lesprivatmasukptn.com";

@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useEffect, useRef, useState } from "react";
 
 export default function LazySection({
@@ -31,3 +32,9 @@ export default function LazySection({
     </div>
   );
 }
+
+LazySection.propTypes = {
+  children: PropTypes.node,
+  minHeight: PropTypes.number,
+  rootMargin: PropTypes.string,
+};

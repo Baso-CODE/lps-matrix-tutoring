@@ -1,6 +1,5 @@
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { Helmet } from "react-helmet-async";
-import LazySection from "../../components/LazySection/LazySection";
 import ProfileLps from "./Components/ProfileLps/ProfileLps";
 
 const SolusiSuksesMasukPTN = lazy(
@@ -56,12 +55,7 @@ const SliderTestimoniSiswa = lazy(
 );
 
 import "./HomePage.css";
-
-const DeferredSection = ({ children, minHeight = 350 }) => (
-  <LazySection minHeight={minHeight} rootMargin="300px 0px">
-    <Suspense fallback={null}>{children}</Suspense>
-  </LazySection>
-);
+import DeferredSection from "../../components/DeferredSection/DeferredSection";
 
 export default function HomePage() {
   const canonicalUrl = "https://apps.lesprivatmasukptn.com/";

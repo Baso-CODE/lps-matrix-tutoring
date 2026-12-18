@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { Award, BookAIcon, BookOpen, Home, Info } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import "./BottomNavigationBar.css";
@@ -93,7 +93,7 @@ function BottomNavigationBar({ onProgramClick, onStoriesClick }) {
   const [selectedIndex, setSelectedIndex] = useState(activeRouteIndex);
   const [isDragging, setIsDragging] = useState(false);
 
-  const getMeasurements = () => {
+  const getMeasurements = useCallback(() => {
     const container = containerRef.current;
 
     if (!container) {
@@ -113,19 +113,16 @@ function BottomNavigationBar({ onProgramClick, onStoriesClick }) {
       slotWidth,
       maxX,
     };
-  };
+  }, []);
 
-  const getBubbleXByIndex = (index) => {
-    const { slotWidth } = getMeasurements();
+  const snapBubbleToIndex = useCallback(
+    (index) => {
+      const { slotWidth } = getMeasurements();
 
-    return slotWidth * index;
-  };
-
-  const snapBubbleToIndex = (index) => {
-    const targetX = getBubbleXByIndex(index);
-
-    rawBubbleX.set(targetX);
-  };
+      rawBubbleX.set(slotWidth * index);
+    },
+    [getMeasurements, rawBubbleX],
+  );
 
   useEffect(() => {
     setSelectedIndex(activeRouteIndex);
@@ -133,7 +130,7 @@ function BottomNavigationBar({ onProgramClick, onStoriesClick }) {
     requestAnimationFrame(() => {
       snapBubbleToIndex(activeRouteIndex);
     });
-  }, [activeRouteIndex]);
+  }, [activeRouteIndex, snapBubbleToIndex]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -151,7 +148,7 @@ function BottomNavigationBar({ onProgramClick, onStoriesClick }) {
     return () => {
       resizeObserver.disconnect();
     };
-  }, [selectedIndex]);
+  }, [selectedIndex, snapBubbleToIndex]);
 
   const activateItem = (index) => {
     const item = bottomNavItems[index];

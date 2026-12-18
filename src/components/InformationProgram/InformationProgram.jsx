@@ -2,6 +2,7 @@
 import "./InformationProgram.css";
 import { useEffect, useState } from "react";
 import { getInformationProgram } from "../../api/informationProgram/getInformationProgram";
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 // Komponen ini akan menerima prop 'programType'
 const InformationProgram = ({ programType }) => {
@@ -51,11 +52,11 @@ const InformationProgram = ({ programType }) => {
             {/* Menggunakan innerHTML jika subDesc mengandung HTML/Markdown seperti <br/> atau ** */}
             <p
               className="information-description"
-              dangerouslySetInnerHTML={{ __html: info.desc }} // Menggunakan desc dari API
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(info.desc) }} // Menggunakan desc dari API
             ></p>
             <p
               className="information-description"
-              dangerouslySetInnerHTML={{ __html: info.subDesc }} // Menggunakan subDesc dari API
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(info.subDesc) }} // Menggunakan subDesc dari API
             ></p>
           </div>
           <div className="information-image-container">
@@ -79,12 +80,16 @@ const InformationProgram = ({ programType }) => {
         <h2 className="additional-info-title">Fun Fact & Saran</h2>
         <p
           className="additional-info-fact"
-          dangerouslySetInnerHTML={{ __html: informations[0].funFact }} // Menggunakan subDesc dari API
+          dangerouslySetInnerHTML={{
+            __html: sanitizeHtml(informations[0].funFact),
+          }} // Menggunakan subDesc dari API
         ></p>
 
         <p
           className="additional-info-advice"
-          dangerouslySetInnerHTML={{ __html: informations[0].advice }} // Menggunakan subDesc dari API
+          dangerouslySetInnerHTML={{
+            __html: sanitizeHtml(informations[0].advice),
+          }} // Menggunakan subDesc dari API
         ></p>
       </div>
     </div>

@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { Helmet } from "react-helmet-async";
+import { ProgramSeo } from "../../../../seo/SeoHead.jsx";
 import { useParams } from "react-router-dom";
 
 import HeadingLPSProgramDynamic from "../../../../components/HeadingLPSProgramDynamic/HeadingLPSProgramDynamic";
@@ -97,12 +97,6 @@ const SliderTestimoniSiswa = lazy(
 // WEBSITE CONFIG
 // ========================================
 
-const BASE_URL = "https://apps.lesprivatmasukptn.com";
-
-const CPNS_MAIN_URL = `${BASE_URL}/bimbel-persiapan-cpns-terbaik`;
-
-const OG_IMAGE = `${BASE_URL}/images/program/program-LPS-CPNS-desktop-optimized.webp`;
-
 // ========================================
 // HERO IMAGES - OPTIMIZED
 // ========================================
@@ -148,147 +142,19 @@ function formatSlugToTitle(value = "") {
 }
 
 // ========================================
-// STRUCTURED DATA
-// ========================================
-
-function createStructuredData({
-  canonicalUrl,
-  locationName,
-  pageTitle,
-  description,
-}) {
-  return {
-    "@context": "https://schema.org",
-
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-
-        "@id": `${canonicalUrl}#breadcrumb`,
-
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${BASE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Bimbel Persiapan CPNS",
-            item: CPNS_MAIN_URL,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: `Bimbel CPNS di ${locationName}`,
-            item: canonicalUrl,
-          },
-        ],
-      },
-
-      {
-        "@type": "EducationalOrganization",
-
-        "@id": `${BASE_URL}/#organization`,
-
-        name: "LPS Education",
-
-        url: `${BASE_URL}/`,
-
-        logo: `${BASE_URL}/images/LOGO2-optimized.webp`,
-      },
-
-      {
-        "@type": "WebPage",
-
-        "@id": `${canonicalUrl}#webpage`,
-
-        url: canonicalUrl,
-
-        name: pageTitle,
-
-        description,
-
-        inLanguage: "id-ID",
-
-        breadcrumb: {
-          "@id": `${canonicalUrl}#breadcrumb`,
-        },
-
-        publisher: {
-          "@id": `${BASE_URL}/#organization`,
-        },
-
-        mainEntity: {
-          "@id": `${canonicalUrl}#service`,
-        },
-      },
-
-      {
-        "@type": "Service",
-
-        "@id": `${canonicalUrl}#service`,
-
-        name: `Bimbel dan Les Privat CPNS di ${locationName}`,
-
-        serviceType: "Bimbingan Belajar Persiapan Seleksi CPNS",
-
-        description,
-
-        url: canonicalUrl,
-
-        provider: {
-          "@id": `${BASE_URL}/#organization`,
-        },
-
-        areaServed: [
-          {
-            "@type": "Place",
-            name: locationName,
-          },
-          {
-            "@type": "Country",
-            name: "Indonesia",
-          },
-        ],
-      },
-    ],
-  };
-}
-
-// ========================================
 // MAIN COMPONENT
 // ========================================
 
 export default function LesPrivatCPNSSlug() {
   const { slug } = useParams();
 
-  const safeSlug = slug || "";
+  const safeSlug = (slug || "").toLowerCase();
 
   const dynamicLocationName = formatSlugToTitle(safeSlug) || "Indonesia";
-
-  const canonicalUrl = `${BASE_URL}/bimbel-persiapan-cpns-terbaik-di/${encodeURIComponent(safeSlug)}`;
 
   // ========================================
   // DYNAMIC SEO
   // ========================================
-
-  const pageTitle = `Bimbel CPNS di ${dynamicLocationName} | TWK TIU TKP - LPS Education`;
-
-  const descriptionContent = `Persiapan tes CPNS di ${dynamicLocationName} bersama LPS Education. Bimbel CPNS online untuk materi SKD, TWK, TIU, TKP, dan latihan soal intensif.`;
-
-  const ogTitle = pageTitle;
-
-  const ogDescription = `Program bimbel dan les privat CPNS di ${dynamicLocationName}. Persiapkan seleksi SKD TWK, TIU, dan TKP bersama LPS Education.`;
-
-  const structuredData = createStructuredData({
-    canonicalUrl,
-    locationName: dynamicLocationName,
-    pageTitle,
-    description: descriptionContent,
-  });
 
   return (
     <>
@@ -296,52 +162,7 @@ export default function LesPrivatCPNSSlug() {
       {/* SEO METADATA */}
       {/* ================================= */}
 
-      <Helmet>
-        <title>{pageTitle}</title>
-
-        <meta name="description" content={descriptionContent} />
-
-        <meta name="robots" content="index,follow,max-image-preview:large" />
-
-        <link rel="canonical" href={canonicalUrl} />
-
-        {/* Open Graph */}
-
-        <meta property="og:locale" content="id_ID" />
-
-        <meta property="og:type" content="website" />
-
-        <meta property="og:title" content={ogTitle} />
-
-        <meta property="og:description" content={ogDescription} />
-
-        <meta property="og:url" content={canonicalUrl} />
-
-        <meta property="og:site_name" content="LPS Education" />
-
-        <meta property="og:image" content={OG_IMAGE} />
-
-        <meta
-          property="og:image:alt"
-          content={`Program Bimbel CPNS di ${dynamicLocationName} - LPS Education`}
-        />
-
-        {/* Twitter Card */}
-
-        <meta name="twitter:card" content="summary_large_image" />
-
-        <meta name="twitter:title" content={pageTitle} />
-
-        <meta name="twitter:description" content={descriptionContent} />
-
-        <meta name="twitter:image" content={OG_IMAGE} />
-
-        {/* JSON-LD */}
-
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
-      </Helmet>
+      <ProgramSeo program="cpns" slug={safeSlug} />
 
       {/* ================================= */}
       {/* CONTENT */}
@@ -375,61 +196,61 @@ export default function LesPrivatCPNSSlug() {
         {/* BELOW THE FOLD */}
         {/* ================================= */}
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProgramIntensifCPNS" minHeight={450}>
           <ProgramIntensifCPNS />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="MateriLPSCPNS" minHeight={450}>
           <MateriLPSCPNS />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="BenefitLolosCPNS" minHeight={450}>
           <BenefitLolosCPNS />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="CpnsStages" minHeight={450}>
           <CpnsStages />
         </DeferredSection>
 
-        <DeferredSection minHeight={250}>
+        <DeferredSection section="Slider" defer minHeight={250}>
           <Slider />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="PaketBelajarCPNS" minHeight={450}>
           <PaketBelajarCPNS />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProgramCPNS" minHeight={450}>
           <ProgramCPNS />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ApaAjaYgDiPeroleh" minHeight={450}>
           <ApaAjaYgDiPeroleh />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="JadwalBelajarCPNS" minHeight={450}>
           <JadwalBelajarCPNS />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="VisiEndMisiLps" minHeight={350}>
           <VisiEndMisiLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProfileTutor" minHeight={450}>
           <ProfileTutor city={dynamicLocationName} />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="UnivPengajarLps" minHeight={350}>
           <UnivPengajarLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={400}>
+        <DeferredSection section="GaleryBelajarSiswa" defer minHeight={400}>
           <GaleryBelajarSiswa
             description={galleryBelajarCPNSData.description}
           />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSlider" defer minHeight={350}>
           <TestimoniWaSlider
             cityProp={dynamicLocationName}
             description={testimoniWaSliderData.description}
@@ -437,15 +258,15 @@ export default function LesPrivatCPNSSlug() {
           />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="AsalSiswaLPS" minHeight={450}>
           <AsalSiswaLPS />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="SuccesStoryCPNS" defer minHeight={450}>
           <SuccesStoryCPNS city={dynamicLocationName} />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSiswa" defer minHeight={350}>
           <TestimoniWaSiswa
             cityProp={dynamicLocationName}
             title={testimonialWaCPNSData.title}
@@ -455,15 +276,15 @@ export default function LesPrivatCPNSSlug() {
           />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="AllAlumniLpsImage" defer minHeight={450}>
           <AllAlumniLpsImage city={dynamicLocationName} />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ListSiswaLPS" defer minHeight={450}>
           <ListSiswaLPS />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="SliderTestimoniSiswa" defer minHeight={350}>
           <SliderTestimoniSiswa city={dynamicLocationName} />
         </DeferredSection>
       </div>

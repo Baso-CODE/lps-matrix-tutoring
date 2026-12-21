@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { Helmet } from "react-helmet-async";
+import { ProgramSeo } from "../../../seo/SeoHead.jsx";
 import HeadingLPSProgramDynamic from "../../../components/HeadingLPSProgramDynamic/HeadingLPSProgramDynamic";
 import "./LesPrivatTKA.css";
 import DeferredSection from "../../../components/DeferredSection/DeferredSection";
@@ -48,9 +48,6 @@ const SliderTestimoniSiswa = lazy(
   () => import("../../../components/SliderTestimoniSiswa/SliderTestimoniSiswa"),
 );
 
-const BASE_URL = "https://apps.lesprivatmasukptn.com";
-const CANONICAL_URL = `${BASE_URL}/les-privat-tes-kemampuan-akademik`;
-
 const tkaImagesDesktop = [
   "/images/program/program-LPS-TKA-desktop-optimized.webp",
 ];
@@ -66,107 +63,10 @@ const tkaDescription = [
   `Materi Ujian TKA mencakup <span class="color-highlight">Bahasa Indonesia dan Matematika</span> untuk jenjang SD/SMP, serta tambahan <span class="color-highlight">Bahasa Inggris dan dua mata pelajaran pilihan</span> untuk SMA/SMK. Program belajar membantu siswa melatih kemampuan berpikir logis, kritis, dan sistematis.`,
 ];
 
-const pageTitle =
-  "Bimbel & Les Privat TKA SD SMP SMA Online dan Offline | LPS Education";
-
-const descriptionContent =
-  "Ikuti bimbel dan les privat TKA SD, SMP, SMA/SMK bersama LPS Education. Persiapan Tes Kemampuan Akademik online dan offline dengan tutor berpengalaman.";
-
-const ogImage = `${BASE_URL}/images/program/program-LPS-TKA.webp`;
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${CANONICAL_URL}#breadcrumb`,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${BASE_URL}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Bimbel dan Les Privat TKA",
-          item: CANONICAL_URL,
-        },
-      ],
-    },
-    {
-      "@type": "EducationalOrganization",
-      "@id": `${BASE_URL}/#organization`,
-      name: "LPS Education",
-      url: `${BASE_URL}/`,
-      logo: `${BASE_URL}/images/LOGO2-optimized.webp`,
-    },
-    {
-      "@type": "WebPage",
-      "@id": `${CANONICAL_URL}#webpage`,
-      url: CANONICAL_URL,
-      name: pageTitle,
-      description: descriptionContent,
-      inLanguage: "id-ID",
-      breadcrumb: {
-        "@id": `${CANONICAL_URL}#breadcrumb`,
-      },
-      publisher: {
-        "@id": `${BASE_URL}/#organization`,
-      },
-      mainEntity: {
-        "@id": `${CANONICAL_URL}#service`,
-      },
-    },
-    {
-      "@type": "Service",
-      "@id": `${CANONICAL_URL}#service`,
-      name: "Bimbel dan Les Privat Tes Kemampuan Akademik",
-      serviceType: "Bimbingan Belajar Tes Kemampuan Akademik",
-      description: descriptionContent,
-      provider: {
-        "@id": `${BASE_URL}/#organization`,
-      },
-      areaServed: {
-        "@type": "Country",
-        name: "Indonesia",
-      },
-      url: CANONICAL_URL,
-    },
-  ],
-};
-
 export default function LesPrivatTKA() {
   return (
     <>
-      <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={descriptionContent} />
-        <meta name="robots" content="index,follow,max-image-preview:large" />
-        <link rel="canonical" href={CANONICAL_URL} />
-
-        <meta property="og:locale" content="id_ID" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={descriptionContent} />
-        <meta property="og:url" content={CANONICAL_URL} />
-        <meta property="og:site_name" content="LPS Education" />
-        <meta property="og:image" content={ogImage} />
-        <meta
-          property="og:image:alt"
-          content="Program Bimbel dan Les Privat TKA LPS Education"
-        />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={pageTitle} />
-        <meta name="twitter:description" content={descriptionContent} />
-        <meta name="twitter:image" content={ogImage} />
-
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
-      </Helmet>
+      <ProgramSeo program="tka" />
 
       <div className="container-all">
         <HeadingLPSProgramDynamic
@@ -181,67 +81,67 @@ export default function LesPrivatTKA() {
           descriptionParagraphs={tkaDescription}
         />
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="StudentChallenge" minHeight={450}>
           <StudentChallenge />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProgramTKA" minHeight={450}>
           <ProgramTKA />
         </DeferredSection>
 
-        <DeferredSection minHeight={250}>
+        <DeferredSection section="Slider" defer minHeight={250}>
           <Slider />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="KeunggulanEndAlasanMemilih" minHeight={450}>
           <KeunggulanEndAlasanMemilih />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="VisiEndMisiLps" minHeight={350}>
           <VisiEndMisiLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="VideoKarantina" defer minHeight={350}>
           <VideoKarantina />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProfileTutor" minHeight={450}>
           <ProfileTutor />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="UnivPengajarLps" minHeight={350}>
           <UnivPengajarLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="AlumniLpsNew" defer minHeight={450}>
           <AlumniLpsNew />
         </DeferredSection>
 
-        <DeferredSection minHeight={400}>
+        <DeferredSection section="GaleryBelajarSiswa" defer minHeight={400}>
           <GaleryBelajarSiswa />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSlider" defer minHeight={350}>
           <TestimoniWaSlider />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="SuccessStory" defer minHeight={450}>
           <SuccessStory />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSiswa" defer minHeight={350}>
           <TestimoniWaSiswa />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="AllAlumniLpsImage" defer minHeight={450}>
           <AllAlumniLpsImage />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ListSiswaLPS" defer minHeight={450}>
           <ListSiswaLPS />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="SliderTestimoniSiswa" defer minHeight={350}>
           <SliderTestimoniSiswa />
         </DeferredSection>
       </div>

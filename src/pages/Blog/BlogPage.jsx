@@ -1,3 +1,4 @@
+import { StaticSeo } from "../../seo/SeoHead.jsx";
 import { useCallback, useEffect, useState } from "react";
 import Slider from "../../components/Slider/Slider";
 import "./BlogPage.css";
@@ -8,6 +9,7 @@ import {
   getArticlesByCategory,
 } from "../../data/article";
 import LoadingBlogDino from "../../helpers/LoadingBlogDino/LoadingBlogDino";
+import { ArticleDirectory } from "./components/ArticleNavigation/ArticleNavigation.jsx";
 import CardArticle from "./components/CardArticle/CardArticle";
 import MockCategories from "./components/MockCategories/MockCategories";
 import Pagination from "./components/Pagination/Pagination";
@@ -106,6 +108,7 @@ const BlogPage = () => {
 
   return (
     <div className="container-blog">
+      <StaticSeo path="/blog" />
       <div className="container-slider">
         <Slider />
       </div>
@@ -143,6 +146,7 @@ const BlogPage = () => {
           currentPage={paginationData.pagination?.currentPage}
         />
       )}
+      <ArticleDirectory />
     </div>
   );
 };

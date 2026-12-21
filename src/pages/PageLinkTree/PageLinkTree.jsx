@@ -1,3 +1,4 @@
+import { StaticSeo } from "../../seo/SeoHead.jsx";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import {
@@ -84,6 +85,7 @@ const PageLinkTree = () => {
 
   return (
     <div className="home-page-container">
+      <StaticSeo path="/links" />
       <header className="header" data-aos="fade-down">
         <img
           src="/images/LOGO2.webp"

@@ -20,7 +20,7 @@ export const Menus = [
     name: "Program",
     subMenu: [
       {
-        name: "Les Privat UTBK 2026",
+        name: "Les Privat UTBK SNBT",
         desc: "Les untuk Persiapan UTBK",
         icon: BookCheck, // Ikon buku untuk program UTBK
         link: "/les-privat-utbk-terbaik",

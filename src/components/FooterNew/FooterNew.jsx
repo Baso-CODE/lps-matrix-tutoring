@@ -141,7 +141,7 @@ const FooterNew = () => {
                   <a href="/about-us">About Us</a>
                 </li>
                 <li>
-                  <a href="#">Our Student&apos;s School</a>
+                  <a href="/list-siswa-lps">Daftar Alumni</a>
                 </li>
               </ul>
             </li>
@@ -160,7 +160,7 @@ const FooterNew = () => {
                 </li>
                 <li>
                   <a href="/les-privat-utbk-terbaik">
-                    Les Privat UTBK & SNBT 2026
+                    Les Privat UTBK & SNBT
                   </a>
                 </li>
                 <li>
@@ -186,6 +186,9 @@ const FooterNew = () => {
                     Les Privat Mahasiswa
                   </a>
                 </li>
+                <li>
+                  <a href="/les-privat-tes-kemampuan-akademik">Bimbel TKA</a>
+                </li>
               </ul>
             </li>
             <li>
@@ -194,6 +197,9 @@ const FooterNew = () => {
             <li>
               <a href="/testimoni-lps">Testimoni</a>
             </li>
+            <li><a href="/success-stories-lps">Success Story</a></li>
+            <li><a href="/blog">Blog Pendidikan</a></li>
+            <li><a href="/links">Informasi Program dan Kontak</a></li>
           </ul>
         </div>
 

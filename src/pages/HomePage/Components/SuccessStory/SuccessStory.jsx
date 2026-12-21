@@ -207,7 +207,7 @@ const SuccessStory = ({ city: cityProp }) => {
         </div>
 
         <Link
-          to="/testimoni-lps#success-story"
+          to="/success-stories-lps"
           className="success-story-button">
           <span>More</span>
           <ArrowUpRight size={17} strokeWidth={2} />

@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { Helmet } from "react-helmet-async";
+import { ProgramSeo } from "../../../seo/SeoHead.jsx";
 
 import HeadingLPSProgramDynamic from "../../../components/HeadingLPSProgramDynamic/HeadingLPSProgramDynamic";
 
@@ -74,12 +74,6 @@ const SliderTestimoniSiswa = lazy(
 // WEBSITE CONFIG
 // ========================================
 
-const BASE_URL = "https://apps.lesprivatmasukptn.com";
-
-const CANONICAL_URL = `${BASE_URL}/les-privat-pascasarjana-terbaik`;
-
-const OG_IMAGE = `${BASE_URL}/images/program/PASCA-SARJANA.webp`;
-
 // ========================================
 // OPTIMIZED HERO IMAGES
 // ========================================
@@ -112,112 +106,6 @@ const pascaSarjanaDescription = [
 ];
 
 // ========================================
-// SEO METADATA
-// ========================================
-
-const PAGE_TITLE = "Les Privat Pascasarjana S2/S3 | LPS Education";
-
-const META_DESCRIPTION =
-  "Les privat persiapan ujian masuk Pascasarjana S2/S3 bersama LPS Education. Belajar TPA, Bahasa Inggris, dan persiapan seleksi UI, UGM, ITB secara online atau offline.";
-
-const OG_TITLE = "Les Privat Ujian Masuk Pascasarjana S2/S3 - LPS Education";
-
-const OG_DESCRIPTION =
-  "Persiapan seleksi Pascasarjana S2/S3 bersama LPS Education. Pendampingan TPA, Bahasa Inggris, dan ujian masuk PTN dengan pilihan belajar online atau privat.";
-
-// ========================================
-// STRUCTURED DATA
-// ========================================
-
-const structuredData = {
-  "@context": "https://schema.org",
-
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-
-      "@id": `${CANONICAL_URL}#breadcrumb`,
-
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${BASE_URL}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Les Privat Pascasarjana",
-          item: CANONICAL_URL,
-        },
-      ],
-    },
-
-    {
-      "@type": "EducationalOrganization",
-
-      "@id": `${BASE_URL}/#organization`,
-
-      name: "LPS Education",
-
-      url: `${BASE_URL}/`,
-
-      logo: `${BASE_URL}/images/LOGO2.webp`,
-    },
-
-    {
-      "@type": "WebPage",
-
-      "@id": `${CANONICAL_URL}#webpage`,
-
-      url: CANONICAL_URL,
-
-      name: PAGE_TITLE,
-
-      description: META_DESCRIPTION,
-
-      inLanguage: "id-ID",
-
-      breadcrumb: {
-        "@id": `${CANONICAL_URL}#breadcrumb`,
-      },
-
-      publisher: {
-        "@id": `${BASE_URL}/#organization`,
-      },
-
-      mainEntity: {
-        "@id": `${CANONICAL_URL}#service`,
-      },
-    },
-
-    {
-      "@type": "Service",
-
-      "@id": `${CANONICAL_URL}#service`,
-
-      name: "Les Privat Ujian Masuk Pascasarjana S2/S3",
-
-      serviceType: "Bimbingan Persiapan Ujian Masuk Pascasarjana",
-
-      description: META_DESCRIPTION,
-
-      url: CANONICAL_URL,
-
-      provider: {
-        "@id": `${BASE_URL}/#organization`,
-      },
-
-      areaServed: {
-        "@type": "Country",
-        name: "Indonesia",
-      },
-    },
-  ],
-};
-
-// ========================================
 // MAIN COMPONENT
 // ========================================
 
@@ -228,52 +116,7 @@ export default function LesPrivatPascaSarjana() {
       {/* SEO */}
       {/* ================================= */}
 
-      <Helmet>
-        <title>{PAGE_TITLE}</title>
-
-        <meta name="description" content={META_DESCRIPTION} />
-
-        <meta name="robots" content="index,follow,max-image-preview:large" />
-
-        <link rel="canonical" href={CANONICAL_URL} />
-
-        {/* OPEN GRAPH */}
-
-        <meta property="og:locale" content="id_ID" />
-
-        <meta property="og:type" content="website" />
-
-        <meta property="og:title" content={OG_TITLE} />
-
-        <meta property="og:description" content={OG_DESCRIPTION} />
-
-        <meta property="og:url" content={CANONICAL_URL} />
-
-        <meta property="og:site_name" content="LPS Education" />
-
-        <meta property="og:image" content={OG_IMAGE} />
-
-        <meta
-          property="og:image:alt"
-          content="Les Privat Pascasarjana S2 S3 LPS Education"
-        />
-
-        {/* TWITTER */}
-
-        <meta name="twitter:card" content="summary_large_image" />
-
-        <meta name="twitter:title" content={OG_TITLE} />
-
-        <meta name="twitter:description" content={META_DESCRIPTION} />
-
-        <meta name="twitter:image" content={OG_IMAGE} />
-
-        {/* JSON-LD */}
-
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
-      </Helmet>
+      <ProgramSeo program="pascasarjana" />
 
       {/* ================================= */}
       {/* PAGE CONTENT */}
@@ -306,62 +149,62 @@ export default function LesPrivatPascaSarjana() {
         {/* BELOW THE FOLD */}
         {/* ================================= */}
 
-        <DeferredSection minHeight={250}>
+        <DeferredSection section="Slider" defer minHeight={250}>
           <Slider />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="FasilitasPascaSarjana" minHeight={450}>
           <FasilitasPascaSarjana />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="PaketBelajarPascaSarjana" minHeight={450}>
           <PaketBelajarPascaSarjana />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProgramIntensiPascaSarjana" minHeight={450}>
           <ProgramIntensiPascaSarjana />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="VisiEndMisiLps" minHeight={350}>
           <VisiEndMisiLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProfileTutor" minHeight={450}>
           <ProfileTutor />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="UnivPengajarLps" minHeight={350}>
           <UnivPengajarLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={400}>
+        <DeferredSection section="GaleryBelajarSiswa" defer minHeight={400}>
           <GaleryBelajarSiswa />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSlider" defer minHeight={350}>
           <TestimoniWaSlider
             title={testimoniWaSliderPascaSarjanaData.title}
             description={testimoniWaSliderPascaSarjanaData.description}
           />
         </DeferredSection>
 
-        <DeferredSection minHeight={400}>
+        <DeferredSection section="SuccessStory" defer minHeight={400}>
           <SuccessStory />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSiswa" defer minHeight={350}>
           <TestimoniWaSiswa />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="AllAlumniLpsImage" defer minHeight={450}>
           <AllAlumniLpsImage />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ListSiswaLPS" defer minHeight={450}>
           <ListSiswaLPS />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="SliderTestimoniSiswa" defer minHeight={350}>
           <SliderTestimoniSiswa />
         </DeferredSection>
       </div>

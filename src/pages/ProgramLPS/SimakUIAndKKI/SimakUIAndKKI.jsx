@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { Helmet } from "react-helmet-async";
+import { ProgramSeo } from "../../../seo/SeoHead.jsx";
 
 import HeadingLPSProgramDynamic from "../../../components/HeadingLPSProgramDynamic/HeadingLPSProgramDynamic";
 
@@ -87,13 +87,8 @@ const SliderTestimoniSiswa = lazy(
 // WEBSITE CONFIG
 // ========================================
 
-const BASE_URL = "https://apps.lesprivatmasukptn.com";
-
-const CANONICAL_URL = `${BASE_URL}/bimbel-persiapan-masuk-ui-kki-terbaik`;
-
 // Gunakan OG Image yang sudah tersedia.
 // Pastikan file berikut benar-benar ada di public/images/program.
-const OG_IMAGE = `${BASE_URL}/images/program/SIMAK-UI.webp`;
 
 // ========================================
 // HERO IMAGES
@@ -128,115 +123,8 @@ const simakUIDescription = [
 ];
 
 // ========================================
-// SEO METADATA
-// ========================================
-
-const pageTitle = "Bimbel SIMAK UI & KKI Online Offline | LPS Education";
-
-const descriptionContent =
-  "Persiapan SIMAK UI dan KKI bersama LPS Education. Bimbel dan les privat online maupun offline dengan tutor berpengalaman, latihan soal, serta evaluasi belajar.";
-
-const ogTitle = pageTitle;
-
-const ogDescription =
-  "Program bimbel dan les privat SIMAK UI serta KKI Universitas Indonesia. Persiapkan seleksi masuk UI melalui pembelajaran intensif bersama LPS Education.";
-
-const twitterTitle = pageTitle;
-
-const twitterDescription = descriptionContent;
-
-// ========================================
 // STRUCTURED DATA JSON-LD
 // ========================================
-
-const structuredData = {
-  "@context": "https://schema.org",
-
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-
-      "@id": `${CANONICAL_URL}#breadcrumb`,
-
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${BASE_URL}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Bimbel SIMAK UI dan KKI",
-          item: CANONICAL_URL,
-        },
-      ],
-    },
-
-    {
-      "@type": "EducationalOrganization",
-
-      "@id": `${BASE_URL}/#organization`,
-
-      name: "LPS Education",
-
-      url: `${BASE_URL}/`,
-
-      logo: `${BASE_URL}/images/LOGO2-optimized.webp`,
-    },
-
-    {
-      "@type": "WebPage",
-
-      "@id": `${CANONICAL_URL}#webpage`,
-
-      url: CANONICAL_URL,
-
-      name: pageTitle,
-
-      description: descriptionContent,
-
-      inLanguage: "id-ID",
-
-      breadcrumb: {
-        "@id": `${CANONICAL_URL}#breadcrumb`,
-      },
-
-      publisher: {
-        "@id": `${BASE_URL}/#organization`,
-      },
-
-      mainEntity: {
-        "@id": `${CANONICAL_URL}#service`,
-      },
-    },
-
-    {
-      "@type": "Service",
-
-      "@id": `${CANONICAL_URL}#service`,
-
-      name: "Bimbel dan Les Privat SIMAK UI dan KKI",
-
-      serviceType:
-        "Bimbingan Belajar Persiapan Seleksi Masuk Universitas Indonesia",
-
-      description: descriptionContent,
-
-      url: CANONICAL_URL,
-
-      provider: {
-        "@id": `${BASE_URL}/#organization`,
-      },
-
-      areaServed: {
-        "@type": "Country",
-        name: "Indonesia",
-      },
-    },
-  ],
-};
 
 // ========================================
 // MAIN COMPONENT
@@ -249,52 +137,7 @@ const SimakUIAndKKI = () => {
       {/* SEO METADATA */}
       {/* ================================= */}
 
-      <Helmet>
-        <title>{pageTitle}</title>
-
-        <meta name="description" content={descriptionContent} />
-
-        <meta name="robots" content="index,follow,max-image-preview:large" />
-
-        <link rel="canonical" href={CANONICAL_URL} />
-
-        {/* Open Graph */}
-
-        <meta property="og:locale" content="id_ID" />
-
-        <meta property="og:type" content="website" />
-
-        <meta property="og:title" content={ogTitle} />
-
-        <meta property="og:description" content={ogDescription} />
-
-        <meta property="og:url" content={CANONICAL_URL} />
-
-        <meta property="og:site_name" content="LPS Education" />
-
-        <meta property="og:image" content={OG_IMAGE} />
-
-        <meta
-          property="og:image:alt"
-          content="Program Bimbel SIMAK UI dan KKI LPS Education"
-        />
-
-        {/* Twitter Card */}
-
-        <meta name="twitter:card" content="summary_large_image" />
-
-        <meta name="twitter:title" content={twitterTitle} />
-
-        <meta name="twitter:description" content={twitterDescription} />
-
-        <meta name="twitter:image" content={OG_IMAGE} />
-
-        {/* Structured Data */}
-
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
-      </Helmet>
+      <ProgramSeo program="simak" />
 
       {/* ================================= */}
       {/* PAGE CONTENT */}
@@ -326,76 +169,76 @@ const SimakUIAndKKI = () => {
         {/* BELOW THE FOLD */}
         {/* ================================= */}
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="FasilitasSimakUI" minHeight={450}>
           <FasilitasSimakUI />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="PaketBelajarSimakUI" minHeight={450}>
           <PaketBelajarSimakUI />
         </DeferredSection>
 
-        <DeferredSection minHeight={250}>
+        <DeferredSection section="Slider" defer minHeight={250}>
           <Slider />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="VisiEndMisiLps" minHeight={350}>
           <VisiEndMisiLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProgramBelajarLps" minHeight={450}>
           <ProgramBelajarLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="FiturDanLayanan" minHeight={450}>
           <FiturDanLayanan />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="VideoKarantina" defer minHeight={350}>
           <VideoKarantina />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProfileTutor" minHeight={450}>
           <ProfileTutor />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="UnivPengajarLps" minHeight={350}>
           <UnivPengajarLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="AlumniLpsNew" defer minHeight={450}>
           <AlumniLpsNew />
         </DeferredSection>
 
-        <DeferredSection minHeight={400}>
+        <DeferredSection section="GaleryBelajarSiswa" defer minHeight={400}>
           <GaleryBelajarSiswa
             description={galleryBelajarSiswaSimakUI.description}
           />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSlider" defer minHeight={350}>
           <TestimoniWaSlider
             title={successStoryWaSliderSimakUI.title}
             description={successStoryWaSliderSimakUI.description}
           />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="SuccessStory" defer minHeight={450}>
           <SuccessStory />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSiswa" defer minHeight={350}>
           <TestimoniWaSiswa />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="AllAlumniLpsImage" defer minHeight={450}>
           <AllAlumniLpsImage />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ListSiswaLPS" defer minHeight={450}>
           <ListSiswaLPS />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="SliderTestimoniSiswa" defer minHeight={350}>
           <SliderTestimoniSiswa />
         </DeferredSection>
       </div>

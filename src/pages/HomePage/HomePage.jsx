@@ -1,5 +1,6 @@
 import { lazy } from "react";
-import { Helmet } from "react-helmet-async";
+import { HomepageProgramLinks } from "../../components/ProgramNavigation/ProgramNavigation.jsx";
+import { StaticSeo } from "../../seo/SeoHead.jsx";
 import ProfileLps from "./Components/ProfileLps/ProfileLps";
 
 const SolusiSuksesMasukPTN = lazy(
@@ -58,124 +59,85 @@ import "./HomePage.css";
 import DeferredSection from "../../components/DeferredSection/DeferredSection";
 
 export default function HomePage() {
-  const canonicalUrl = "https://apps.lesprivatmasukptn.com/";
 
   return (
     <>
-      <Helmet>
-        <title>
-          📚 Les Privat SD SMP SMA SIMAK UI OSN MAHASISWA CPNS | LPS EDUCATION✨
-        </title>
-        <meta
-          name="description"
-          content="Kursus Les Privat OSN SD SMP SMA CPNS UTBK SIMAK UI CPNS Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami..."
-        />
-        <meta
-          name="keywords"
-          content="les privat, bimbel online, bimbel offline, les privat OSN, bimbel Pascasarjana, les privat Mahasiswa, bimbel CPNS, les privat UTBK SNBT, bimbel SIMAK UI, les privat SD, les privat SMP, les privat SMA, guru datang ke rumah, bimbingan belajar, persiapan ujian, PTN favorit, SBMPTN, les privat intensif, program bimbingan belajar"
-        />
-        <meta property="og:type" content="website" />
-        <meta
-          property="og:title"
-          content="📚 Les Privat SD SMP SMA SIMAK UI OSN MAHASISWA CPNS | LPS EDUCATION✨"
-        />
-        <meta
-          property="og:description"
-          content="Kursus Les Privat OSN SD SMP SMA CPNS UTBK SIMAK UI CPNS Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami..."
-        />
-        <meta
-          property="og:image"
-          content="https://apps.lesprivatmasukptn.com/images/banner.webp"
-        />
-        <meta property="og:url" content={canonicalUrl} />
-        <link rel="canonical" href={canonicalUrl} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="📚 Les Privat SD SMP SMA SIMAK UI OSN MAHASISWA CPNS | LPS EDUCATION✨"
-        />
-        <meta
-          name="twitter:description"
-          content="Raih prestasi dengan Bimbel & Les Privat Online Offline kami. Program lengkap untuk OSN, Pascasarjana, Mahasiswa, CPNS, UTBK SNBT, SIMAK UI, SD, SMP, SMA. Belajar efektif & terarah."
-        />
-        <meta
-          name="twitter:image"
-          content="https://apps.lesprivatmasukptn.com/images/banner.webp"
-        />
-      </Helmet>
+      <StaticSeo path="/" />
 
       <div className="container-all">
         <ProfileLps />
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="SolusiSuksesMasukPTN" minHeight={450}>
           <SolusiSuksesMasukPTN />
         </DeferredSection>
 
-        <DeferredSection minHeight={250}>
+        <DeferredSection section="Slider" defer minHeight={250}>
           <Slider />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="KeunggulanEndAlasanMemilih" minHeight={450}>
           <KeunggulanEndAlasanMemilih />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="VisiEndMisiLps" minHeight={350}>
           <VisiEndMisiLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProgramBelajarLps" minHeight={450}>
           <ProgramBelajarLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <HomepageProgramLinks />
+
+        <DeferredSection section="FiturDanLayanan" minHeight={450}>
           <FiturDanLayanan />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="VideoKarantina" defer minHeight={350}>
           <VideoKarantina />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProfileTutor" minHeight={450}>
           <ProfileTutor />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="UnivPengajarLps" minHeight={350}>
           <UnivPengajarLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="AlumniLpsNew" defer minHeight={450}>
           <AlumniLpsNew />
         </DeferredSection>
 
-        <DeferredSection minHeight={400}>
+        <DeferredSection section="GaleryBelajarSiswa" defer minHeight={400}>
           <GaleryBelajarSiswa />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSlider" defer minHeight={350}>
           <TestimoniWaSlider />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="SuccessStory" defer minHeight={450}>
           <SuccessStory />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="MateriUTBK2026" minHeight={350}>
           <MateriUTBK2026 />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSiswa" defer minHeight={350}>
           <TestimoniWaSiswa />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="AllAlumniLpsImage" defer minHeight={450}>
           <AllAlumniLpsImage />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ListSiswaLPS" defer minHeight={450}>
           <ListSiswaLPS />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="SliderTestimoniSiswa" defer minHeight={350}>
           <SliderTestimoniSiswa />
         </DeferredSection>
       </div>

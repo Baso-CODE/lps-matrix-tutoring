@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { SeoHead } from "../../../../seo/SeoHead.jsx";
+import { buildArticleMetadata } from "../../../../seo/metadata.js";
 import ReactMarkdown from "react-markdown";
 import { useParams } from "react-router-dom";
 import remarkGfm from "remark-gfm";
@@ -9,6 +10,7 @@ import {
   getCategoryNameById,
 } from "../../../../data/article";
 import { formatDate } from "../../../../utils/formatDate/formatDate";
+import { ArticleRelatedLinks } from "../ArticleNavigation/ArticleNavigation.jsx";
 import BlogCTA from "../BlogCTA/BlogCTA";
 import Breadcrumbs from "../Breadcrumbs/Breadcrumbs";
 import "./BlogDetail.css";
@@ -21,7 +23,6 @@ const BlogDetail = () => {
   const [error, setError] = useState(null);
 
   const FALLBACK_IMAGE = "/images/no-image-article.webp";
-  const SITE_URL = "https://apps.lesprivatmasukptn.com";
 
   const handleImageError = (e) => {
     e.currentTarget.src = FALLBACK_IMAGE;
@@ -145,112 +146,18 @@ const BlogDetail = () => {
     );
   }
 
-  const metaDescription = data.description || extractPlainText(data.content);
-
-  const articleUrl = `${SITE_URL}/blog/${data.slug}`;
-
-  const imageUrl = data.coverImage || `${SITE_URL}${FALLBACK_IMAGE}`;
-
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: data.title,
-    description: metaDescription,
-    image: imageUrl,
-    datePublished: data.publishedAt,
-    dateModified: data.publishedAt,
-    author: {
-      "@type": "Person",
-      name: data.author,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "LPS Education",
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png`,
-      },
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": articleUrl,
-    },
-    articleSection: data.categoriesarticle?.name,
-    keywords: data.tags?.map((tag) => tag.name).join(", "),
-  };
-
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "LPS Education",
-    url: SITE_URL,
-    logo: `${SITE_URL}/logo.png`,
-    description:
-      "Les Privat Terbaik untuk Persiapan UTBK, CPNS, dan Ujian Lainnya",
-    sameAs: [
-      "https://www.facebook.com/lpsmatrix",
-      "https://www.instagram.com/lpsmatrix",
-      "https://www.youtube.com/@lpsmatrix",
-    ],
-  };
+  const articleMeta = buildArticleMetadata(data, extractPlainText(data.content));
 
   return (
     <>
-      <Helmet>
-        <title>{data.title} | LPS Education Blog</title>
-
-        <meta name="description" content={metaDescription} />
-
-        <meta
-          name="keywords"
-          content={data.tags?.map((tag) => tag.name).join(", ")}
-        />
-
+      <SeoHead meta={articleMeta}>
         <meta name="author" content={data.author} />
-
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content={data.title} />
-        <meta property="og:description" content={metaDescription} />
-        <meta property="og:image" content={imageUrl} />
-        <meta property="og:url" content={articleUrl} />
-        <meta property="og:site_name" content="LPS Education" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={data.title} />
-        <meta name="twitter:description" content={metaDescription} />
-        <meta name="twitter:image" content={imageUrl} />
-
         <meta property="article:published_time" content={data.publishedAt} />
-
-        <meta property="article:modified_time" content={data.publishedAt} />
-
         <meta property="article:author" content={data.author} />
-
-        <meta
-          property="article:section"
-          content={data.categoriesarticle?.name}
-        />
-
-        {data.tags?.map((tag, index) => (
-          <meta
-            key={tag.id || `${tag.name}-${index}`}
-            property="article:tag"
-            content={tag.name}
-          />
-        ))}
-
-        <link rel="canonical" href={articleUrl} />
-
-        <script type="application/ld+json">
-          {JSON.stringify(articleSchema)}
-        </script>
-
-        <script type="application/ld+json">
-          {JSON.stringify(organizationSchema)}
-        </script>
-      </Helmet>
+        {data.categoriesarticle?.name && (
+          <meta property="article:section" content={data.categoriesarticle.name} />
+        )}
+      </SeoHead>
 
       <main className="blog-detail-page">
         <div className="blog-detail-cover-container">
@@ -258,7 +165,7 @@ const BlogDetail = () => {
             <span className="blog-detail-cover-specular" aria-hidden="true" />
 
             <img
-              src={data.coverImage || FALLBACK_IMAGE}
+              src={(data.coverImage || "").trim() || FALLBACK_IMAGE}
               alt={data.title}
               className="cover-image"
               onError={handleImageError}
@@ -329,6 +236,7 @@ const BlogDetail = () => {
                 ) : null}
               </div>
 
+              <ArticleRelatedLinks categoryId={data.categoriesarticle?.id} slug={data.slug} />
               <BlogCTA />
 
               <span className="article-content-orb" aria-hidden="true" />

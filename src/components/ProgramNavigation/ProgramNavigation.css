@@ -1,0 +1,52 @@
+.lps-link-panel {
+  box-sizing: border-box;
+  margin: 24px 0;
+  padding: clamp(16px, 2.5vw, 26px);
+  background: linear-gradient(145deg, #fff, #fffaf6);
+  color: #24334c;
+  border: 1px solid #e4d6cb;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(35, 47, 70, .07);
+}
+.lps-link-panel h2 { margin: 0 0 10px; font-size: clamp(1.05rem, 2vw, 1.35rem); line-height: 1.4; }
+.lps-link-panel h3 { margin: 20px 0 10px; font-size: 1rem; }
+.lps-link-panel p { margin: 8px 0 14px; font-size: .875rem; line-height: 1.6; color: #526078; }
+.lps-link-panel .lps-link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lps-link-panel .lps-link-grid li { min-width: 0; }
+.lps-link-panel .lps-link-grid a,
+.lps-link-panel .lps-parent-link {
+  display: block;
+  box-sizing: border-box;
+  padding: 10px 13px;
+  min-height: 42px;
+  background: #fff;
+  border: 1px solid #edd4c0;
+  border-radius: 12px;
+  color: #9a4209;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  font-size: .875rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.lps-link-panel a:hover, .lps-link-panel a:focus-visible { background: #fff0e3; text-decoration: underline; }
+.lps-link-panel :is(a, input, button):focus-visible { outline: 2px solid #a94812; outline-offset: 2px; }
+.lps-region-search { margin-top: 16px; }
+.lps-region-search label { display: block; font-weight: 600; font-size: .875rem; margin-bottom: 6px; }
+.lps-region-search input {
+  box-sizing: border-box; width: 100%; max-width: 460px; padding: 10px 14px;
+  min-height: 44px; border: 1px solid #cecece; border-radius: 12px;
+  font: inherit; font-size: 16px; color: #24334c; background: #fff;
+}
+.lps-region-results button { cursor: pointer; color: #9a4209; }
+@media (max-width: 480px) {
+  .lps-link-panel .lps-link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lps-link-panel .lps-link-grid a { padding: 10px; }
+}

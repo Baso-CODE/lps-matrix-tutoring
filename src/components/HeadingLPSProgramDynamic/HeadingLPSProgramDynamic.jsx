@@ -7,6 +7,7 @@ import { selectContactCsData } from "../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../lib/hooks";
 import { buildWhatsAppUrl } from "../../utils/whatsappGreeting";
 import "./HeadingLPSProgramDynamic.css";
+import ProgramNavigation from "../ProgramNavigation/ProgramNavigation.jsx";
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 const HeadingLPSProgramDynamic = ({
@@ -79,6 +80,7 @@ const HeadingLPSProgramDynamic = ({
   }. Program belajar intensif oleh Guru Profesional dari PTN Favorit.`;
 
   return (
+    <>
     <section className="container-halaman-program">
       <div className="content-hero-home-program">
         <div className="image-slider-container">
@@ -192,6 +194,8 @@ const HeadingLPSProgramDynamic = ({
         </div>
       </div>
     </section>
+    <ProgramNavigation />
+    </>
   );
 };
 

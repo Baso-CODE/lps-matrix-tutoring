@@ -32,7 +32,7 @@ const ProfileTutor = ({ city: cityProp }) => {
 
   return (
     <div className="profile-tutor-lps">
-      <h1 className="profile-title">Profil Tutor LPS</h1>
+      <h2 className="profile-title">Profil Tutor LPS</h2>
       <p className="centered__profiletutor">
         Tim pengajar LPS Education terdiri dari para profesional berpengalaman,
         termasuk dosen, asisten dosen, guru, mahasiswa dan alumni dari UI, ITB,

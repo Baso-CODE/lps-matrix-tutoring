@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { Helmet } from "react-helmet-async";
+import { ProgramSeo } from "../../../seo/SeoHead.jsx";
 
 import HeadingLPSProgramDynamic from "../../../components/HeadingLPSProgramDynamic/HeadingLPSProgramDynamic";
 
@@ -96,12 +96,6 @@ const SliderTestimoniSiswa = lazy(
 // WEBSITE CONFIG
 // ========================================
 
-const BASE_URL = "https://apps.lesprivatmasukptn.com";
-
-const CANONICAL_URL = `${BASE_URL}/bimbel-persiapan-cpns-terbaik`;
-
-const OG_IMAGE = `${BASE_URL}/images/program/program-LPS-CPNS.webp`;
-
 // ========================================
 // HERO IMAGES
 // ========================================
@@ -136,117 +130,6 @@ const cpnsDescription = [
 ];
 
 // ========================================
-// SEO METADATA
-// ========================================
-
-const pageTitle =
-  "Bimbel CPNS Online & Les Privat SKD TWK TIU TKP | LPS Education";
-
-const descriptionContent =
-  "Persiapan tes CPNS bersama LPS Education. Bimbel CPNS online dan les privat offline Jabodetabek untuk materi SKD, TWK, TIU, TKP, dan latihan soal.";
-
-const ogTitle = pageTitle;
-
-const ogDescription =
-  "Program bimbel dan les privat CPNS bersama LPS Education. Belajar materi SKD TWK, TIU, TKP melalui bimbingan intensif online maupun offline.";
-
-const twitterTitle = pageTitle;
-
-const twitterDescription = descriptionContent;
-
-// ========================================
-// STRUCTURED DATA
-// ========================================
-
-const structuredData = {
-  "@context": "https://schema.org",
-
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-
-      "@id": `${CANONICAL_URL}#breadcrumb`,
-
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${BASE_URL}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Bimbel Persiapan CPNS",
-          item: CANONICAL_URL,
-        },
-      ],
-    },
-
-    {
-      "@type": "EducationalOrganization",
-
-      "@id": `${BASE_URL}/#organization`,
-
-      name: "LPS Education",
-
-      url: `${BASE_URL}/`,
-
-      logo: `${BASE_URL}/images/LOGO2-optimized.webp`,
-    },
-
-    {
-      "@type": "WebPage",
-
-      "@id": `${CANONICAL_URL}#webpage`,
-
-      url: CANONICAL_URL,
-
-      name: pageTitle,
-
-      description: descriptionContent,
-
-      inLanguage: "id-ID",
-
-      breadcrumb: {
-        "@id": `${CANONICAL_URL}#breadcrumb`,
-      },
-
-      publisher: {
-        "@id": `${BASE_URL}/#organization`,
-      },
-
-      mainEntity: {
-        "@id": `${CANONICAL_URL}#service`,
-      },
-    },
-
-    {
-      "@type": "Service",
-
-      "@id": `${CANONICAL_URL}#service`,
-
-      name: "Bimbel dan Les Privat Persiapan CPNS",
-
-      serviceType: "Bimbingan Belajar Persiapan Seleksi CPNS",
-
-      description: descriptionContent,
-
-      url: CANONICAL_URL,
-
-      provider: {
-        "@id": `${BASE_URL}/#organization`,
-      },
-
-      areaServed: {
-        "@type": "Country",
-        name: "Indonesia",
-      },
-    },
-  ],
-};
-
-// ========================================
 // MAIN COMPONENT
 // ========================================
 
@@ -257,52 +140,7 @@ const LesPrivatCPNS = () => {
       {/* SEO METADATA */}
       {/* ================================= */}
 
-      <Helmet>
-        <title>{pageTitle}</title>
-
-        <meta name="description" content={descriptionContent} />
-
-        <meta name="robots" content="index,follow,max-image-preview:large" />
-
-        <link rel="canonical" href={CANONICAL_URL} />
-
-        {/* Open Graph */}
-
-        <meta property="og:locale" content="id_ID" />
-
-        <meta property="og:type" content="website" />
-
-        <meta property="og:title" content={ogTitle} />
-
-        <meta property="og:description" content={ogDescription} />
-
-        <meta property="og:url" content={CANONICAL_URL} />
-
-        <meta property="og:site_name" content="LPS Education" />
-
-        <meta property="og:image" content={OG_IMAGE} />
-
-        <meta
-          property="og:image:alt"
-          content="Program Bimbel dan Les Privat CPNS LPS Education"
-        />
-
-        {/* Twitter */}
-
-        <meta name="twitter:card" content="summary_large_image" />
-
-        <meta name="twitter:title" content={twitterTitle} />
-
-        <meta name="twitter:description" content={twitterDescription} />
-
-        <meta name="twitter:image" content={OG_IMAGE} />
-
-        {/* JSON-LD */}
-
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
-      </Helmet>
+      <ProgramSeo program="cpns" />
 
       {/* ================================= */}
       {/* PAGE CONTENT */}
@@ -335,76 +173,76 @@ const LesPrivatCPNS = () => {
         {/* BELOW THE FOLD */}
         {/* ================================= */}
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProgramIntensifCPNS" minHeight={450}>
           <ProgramIntensifCPNS />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="MateriLPSCPNS" minHeight={450}>
           <MateriLPSCPNS />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="BenefitLolosCPNS" minHeight={450}>
           <BenefitLolosCPNS />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="CpnsStages" minHeight={450}>
           <CpnsStages />
         </DeferredSection>
 
-        <DeferredSection minHeight={250}>
+        <DeferredSection section="Slider" defer minHeight={250}>
           <Slider />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="PaketBelajarCPNS" minHeight={450}>
           <PaketBelajarCPNS />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProgramCPNS" minHeight={450}>
           <ProgramCPNS />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ApaAjaYgDiPeroleh" minHeight={450}>
           <ApaAjaYgDiPeroleh />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="JadwalBelajarCPNS" minHeight={450}>
           <JadwalBelajarCPNS />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="VisiEndMisiLps" minHeight={350}>
           <VisiEndMisiLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProfileTutor" minHeight={450}>
           <ProfileTutor />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="UnivPengajarLps" minHeight={350}>
           <UnivPengajarLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={400}>
+        <DeferredSection section="GaleryBelajarSiswa" defer minHeight={400}>
           <GaleryBelajarSiswa
             description={galleryBelajarCPNSData.description}
           />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSlider" defer minHeight={350}>
           <TestimoniWaSlider
             description={testimoniWaSliderData.description}
             title={testimoniWaSliderData.title}
           />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="AsalSiswaLPS" minHeight={450}>
           <AsalSiswaLPS />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="SuccesStoryCPNS" defer minHeight={450}>
           <SuccesStoryCPNS />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSiswa" defer minHeight={350}>
           <TestimoniWaSiswa
             title={testimonialWaCPNSData.title}
             description={testimonialWaCPNSData.description}
@@ -413,15 +251,15 @@ const LesPrivatCPNS = () => {
           />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="AllAlumniLpsImage" defer minHeight={450}>
           <AllAlumniLpsImage />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ListSiswaLPS" defer minHeight={450}>
           <ListSiswaLPS />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="SliderTestimoniSiswa" defer minHeight={350}>
           <SliderTestimoniSiswa />
         </DeferredSection>
       </div>

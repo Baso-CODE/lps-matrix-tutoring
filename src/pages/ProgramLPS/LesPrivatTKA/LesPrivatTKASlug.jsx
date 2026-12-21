@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { Helmet } from "react-helmet-async";
+import { ProgramSeo } from "../../../seo/SeoHead.jsx";
 import { useParams } from "react-router-dom";
 import HeadingLPSProgramDynamic from "../../../components/HeadingLPSProgramDynamic/HeadingLPSProgramDynamic";
 import "./LesPrivatTKA.css";
@@ -49,10 +49,6 @@ const SliderTestimoniSiswa = lazy(
   () => import("../../../components/SliderTestimoniSiswa/SliderTestimoniSiswa"),
 );
 
-const BASE_URL = "https://apps.lesprivatmasukptn.com";
-const TKA_URL = `${BASE_URL}/les-privat-tes-kemampuan-akademik`;
-const OG_IMAGE = `${BASE_URL}/images/program/program-LPS-TKA-desktop-optimized.webp`;
-
 const tkaImagesDesktop = [
   "/images/program/program-LPS-TKA-desktop-optimized.webp",
 ];
@@ -81,127 +77,14 @@ function formatSlugToTitle(value = "") {
     .join(" ");
 }
 
-function createStructuredData({
-  canonicalUrl,
-  locationName,
-  pageTitle,
-  description,
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${canonicalUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${BASE_URL}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Les Privat TKA",
-            item: TKA_URL,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: `Les Privat TKA di ${locationName}`,
-            item: canonicalUrl,
-          },
-        ],
-      },
-      {
-        "@type": "EducationalOrganization",
-        "@id": `${BASE_URL}/#organization`,
-        name: "LPS Education",
-        url: `${BASE_URL}/`,
-        logo: `${BASE_URL}/images/LOGO2-optimized.webp`,
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${canonicalUrl}#webpage`,
-        url: canonicalUrl,
-        name: pageTitle,
-        description,
-        inLanguage: "id-ID",
-        breadcrumb: {
-          "@id": `${canonicalUrl}#breadcrumb`,
-        },
-        publisher: {
-          "@id": `${BASE_URL}/#organization`,
-        },
-        mainEntity: {
-          "@id": `${canonicalUrl}#service`,
-        },
-      },
-      {
-        "@type": "Service",
-        "@id": `${canonicalUrl}#service`,
-        name: `Les Privat Tes Kemampuan Akademik di ${locationName}`,
-        serviceType: "Bimbingan Belajar Tes Kemampuan Akademik",
-        description,
-        provider: {
-          "@id": `${BASE_URL}/#organization`,
-        },
-        areaServed: {
-          "@type": "Place",
-          name: locationName,
-        },
-        url: canonicalUrl,
-      },
-    ],
-  };
-}
-
 export default function LesPrivatTKASlug() {
   const { slug } = useParams();
-  const safeSlug = slug || "";
+  const safeSlug = (slug || "").toLowerCase();
   const locationName = formatSlugToTitle(safeSlug) || "Indonesia";
-  const canonicalUrl = `${BASE_URL}/les-privat-tes-kemampuan-akademik-di/${encodeURIComponent(safeSlug)}`;
-
-  const pageTitle = `Les Privat TKA di ${locationName} SD SMP SMA | LPS Education`;
-  const descriptionContent = `Persiapan Tes Kemampuan Akademik di ${locationName} bersama LPS Education. Les privat TKA SD, SMP, SMA/SMK secara online dan offline sesuai cakupan layanan.`;
-
-  const structuredData = createStructuredData({
-    canonicalUrl,
-    locationName,
-    pageTitle,
-    description: descriptionContent,
-  });
 
   return (
     <>
-      <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={descriptionContent} />
-        <meta name="robots" content="index,follow,max-image-preview:large" />
-        <link rel="canonical" href={canonicalUrl} />
-
-        <meta property="og:locale" content="id_ID" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={descriptionContent} />
-        <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:site_name" content="LPS Education" />
-        <meta property="og:image" content={OG_IMAGE} />
-        <meta
-          property="og:image:alt"
-          content={`Les Privat TKA di ${locationName} - LPS Education`}
-        />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={pageTitle} />
-        <meta name="twitter:description" content={descriptionContent} />
-        <meta name="twitter:image" content={OG_IMAGE} />
-
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
-      </Helmet>
+      <ProgramSeo program="tka" slug={safeSlug} />
 
       <div className="container-all">
         <HeadingLPSProgramDynamic
@@ -217,67 +100,67 @@ export default function LesPrivatTKASlug() {
           descriptionParagraphs={tkaDescription}
         />
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="StudentChallenge" minHeight={450}>
           <StudentChallenge />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProgramTKA" minHeight={450}>
           <ProgramTKA />
         </DeferredSection>
 
-        <DeferredSection minHeight={250}>
+        <DeferredSection section="Slider" defer minHeight={250}>
           <Slider />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="KeunggulanEndAlasanMemilih" minHeight={450}>
           <KeunggulanEndAlasanMemilih />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="VisiEndMisiLps" minHeight={350}>
           <VisiEndMisiLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="VideoKarantina" defer minHeight={350}>
           <VideoKarantina />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProfileTutor" minHeight={450}>
           <ProfileTutor city={locationName} />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="UnivPengajarLps" minHeight={350}>
           <UnivPengajarLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="AlumniLpsNew" defer minHeight={450}>
           <AlumniLpsNew city={locationName} />
         </DeferredSection>
 
-        <DeferredSection minHeight={400}>
+        <DeferredSection section="GaleryBelajarSiswa" defer minHeight={400}>
           <GaleryBelajarSiswa />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSlider" defer minHeight={350}>
           <TestimoniWaSlider cityProp={locationName} />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="SuccessStory" defer minHeight={450}>
           <SuccessStory city={locationName} />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSiswa" defer minHeight={350}>
           <TestimoniWaSiswa cityProp={locationName} />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="AllAlumniLpsImage" defer minHeight={450}>
           <AllAlumniLpsImage city={locationName} />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ListSiswaLPS" defer minHeight={450}>
           <ListSiswaLPS />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="SliderTestimoniSiswa" defer minHeight={350}>
           <SliderTestimoniSiswa city={locationName} />
         </DeferredSection>
 

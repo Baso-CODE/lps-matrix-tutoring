@@ -17,7 +17,7 @@ const PerbedaanSBMPTAndSNBT = () => {
           transitionSpeed={700}
           glareEnable={false}
           className="perbedaan-tilt">
-          <article className="card-perbedaan" data-aos="fade-right">
+          <article className="card-perbedaan">
             <span className="card-perbedaan-specular" aria-hidden="true" />
 
             <span className="card-perbedaan-refraction" aria-hidden="true" />
@@ -58,7 +58,7 @@ const PerbedaanSBMPTAndSNBT = () => {
           transitionSpeed={700}
           glareEnable={false}
           className="perbedaan-tilt">
-          <article className="card-perbedaan" data-aos="fade-left">
+          <article className="card-perbedaan">
             <span className="card-perbedaan-specular" aria-hidden="true" />
 
             <span className="card-perbedaan-refraction" aria-hidden="true" />

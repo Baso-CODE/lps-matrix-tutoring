@@ -8,8 +8,9 @@
     "node": "22.x"
   },
   "scripts": {
-    "dev": "bun --bun vite",
-    "build": "bun --bun vite build",
+    "dev": "bun run seo:routes && bun --bun vite",
+    "seo:routes": "bun --bun src/scripts/generate-seo-routes.mjs",
+    "build": "bun run seo:routes && bun --bun vite build",
     "lint": "bun --bun eslint . --max-warnings=0",
     "preview": "bun --bun vite preview",
     "sitemap": "node src/scripts/generate-sitemap-article.js",

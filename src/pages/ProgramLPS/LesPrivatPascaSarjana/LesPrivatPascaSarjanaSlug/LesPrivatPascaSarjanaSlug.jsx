@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { Helmet } from "react-helmet-async";
+import { ProgramSeo } from "../../../../seo/SeoHead.jsx";
 import { useParams } from "react-router-dom";
 
 import HeadingLPSProgramDynamic from "../../../../components/HeadingLPSProgramDynamic/HeadingLPSProgramDynamic";
@@ -75,14 +75,6 @@ const SliderTestimoniSiswa = lazy(
 // WEBSITE CONFIG
 // ========================================
 
-const BASE_URL = "https://apps.lesprivatmasukptn.com";
-
-const MAIN_URL = `${BASE_URL}/les-privat-pascasarjana-terbaik`;
-
-const SLUG_PATH = "/les-privat-pascasarjana-terbaik-di";
-
-const OG_IMAGE = `${BASE_URL}/images/program/PASCA-SARJANA.webp`;
-
 // ========================================
 // OPTIMIZED HERO IMAGES
 // ========================================
@@ -127,106 +119,13 @@ const formatSlugToTitle = (value = "") => {
 };
 
 // ========================================
-// STRUCTURED DATA
-// ========================================
-
-const createStructuredData = ({
-  canonicalUrl,
-  locationName,
-  pageTitle,
-  description,
-}) => ({
-  "@context": "https://schema.org",
-
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${canonicalUrl}#breadcrumb`,
-
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${BASE_URL}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Les Privat Pascasarjana",
-          item: MAIN_URL,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: `Les Privat Pascasarjana di ${locationName}`,
-          item: canonicalUrl,
-        },
-      ],
-    },
-
-    {
-      "@type": "EducationalOrganization",
-      "@id": `${BASE_URL}/#organization`,
-
-      name: "LPS Education",
-      url: `${BASE_URL}/`,
-      logo: `${BASE_URL}/images/LOGO2.webp`,
-    },
-
-    {
-      "@type": "WebPage",
-      "@id": `${canonicalUrl}#webpage`,
-
-      url: canonicalUrl,
-      name: pageTitle,
-      description,
-      inLanguage: "id-ID",
-
-      breadcrumb: {
-        "@id": `${canonicalUrl}#breadcrumb`,
-      },
-
-      publisher: {
-        "@id": `${BASE_URL}/#organization`,
-      },
-
-      mainEntity: {
-        "@id": `${canonicalUrl}#service`,
-      },
-    },
-
-    {
-      "@type": "Service",
-      "@id": `${canonicalUrl}#service`,
-
-      name: `Les Privat Ujian Masuk Pascasarjana S2/S3 di ${locationName}`,
-
-      serviceType: "Bimbingan Persiapan Ujian Masuk Pascasarjana",
-
-      description,
-      url: canonicalUrl,
-
-      provider: {
-        "@id": `${BASE_URL}/#organization`,
-      },
-
-      areaServed: {
-        "@type": "Place",
-        name: locationName,
-      },
-    },
-  ],
-});
-
-// ========================================
 // MAIN COMPONENT
 // ========================================
 
 const LesPrivatPascaSarjanaSlug = () => {
   const { slug } = useParams();
 
-  const safeSlug = slug || "";
+  const safeSlug = (slug || "").toLowerCase();
 
   const dynamicLocationName = formatSlugToTitle(safeSlug) || "Indonesia";
 
@@ -234,73 +133,13 @@ const LesPrivatPascaSarjanaSlug = () => {
   // DYNAMIC SEO
   // ========================================
 
-  const canonicalUrl = `${BASE_URL}${SLUG_PATH}/${encodeURIComponent(safeSlug)}`;
-
-  const pageTitle = `Les Privat Pascasarjana S2/S3 di ${dynamicLocationName} | LPS Education`;
-
-  const descriptionContent = `Les privat persiapan ujian masuk S2/S3 di ${dynamicLocationName}. Bimbingan TPA, Bahasa Inggris, dan seleksi Pascasarjana bersama LPS Education.`;
-
-  const ogDescription = `Persiapan ujian masuk Pascasarjana S2/S3 di ${dynamicLocationName}. Belajar TPA dan Bahasa Inggris secara online atau privat bersama LPS Education.`;
-
-  const structuredData = createStructuredData({
-    canonicalUrl,
-    locationName: dynamicLocationName,
-    pageTitle,
-    description: descriptionContent,
-  });
-
   return (
     <>
       {/* ================================= */}
       {/* SEO METADATA */}
       {/* ================================= */}
 
-      <Helmet>
-        <title>{pageTitle}</title>
-
-        <meta name="description" content={descriptionContent} />
-
-        <meta name="robots" content="index,follow,max-image-preview:large" />
-
-        <link rel="canonical" href={canonicalUrl} />
-
-        {/* OPEN GRAPH */}
-
-        <meta property="og:locale" content="id_ID" />
-
-        <meta property="og:type" content="website" />
-
-        <meta property="og:title" content={pageTitle} />
-
-        <meta property="og:description" content={ogDescription} />
-
-        <meta property="og:url" content={canonicalUrl} />
-
-        <meta property="og:site_name" content="LPS Education" />
-
-        <meta property="og:image" content={OG_IMAGE} />
-
-        <meta
-          property="og:image:alt"
-          content={`Les Privat Pascasarjana di ${dynamicLocationName} - LPS Education`}
-        />
-
-        {/* TWITTER CARD */}
-
-        <meta name="twitter:card" content="summary_large_image" />
-
-        <meta name="twitter:title" content={pageTitle} />
-
-        <meta name="twitter:description" content={descriptionContent} />
-
-        <meta name="twitter:image" content={OG_IMAGE} />
-
-        {/* JSON-LD */}
-
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
-      </Helmet>
+      <ProgramSeo program="pascasarjana" slug={safeSlug} />
 
       {/* ================================= */}
       {/* PAGE CONTENT */}
@@ -334,39 +173,39 @@ const LesPrivatPascaSarjanaSlug = () => {
         {/* BELOW THE FOLD */}
         {/* ================================= */}
 
-        <DeferredSection minHeight={250}>
+        <DeferredSection section="Slider" defer minHeight={250}>
           <Slider />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="FasilitasPascaSarjana" minHeight={450}>
           <FasilitasPascaSarjana />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="PaketBelajarPascaSarjana" minHeight={450}>
           <PaketBelajarPascaSarjana />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProgramIntensiPascaSarjana" minHeight={450}>
           <ProgramIntensiPascaSarjana />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="VisiEndMisiLps" minHeight={350}>
           <VisiEndMisiLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ProfileTutor" minHeight={450}>
           <ProfileTutor city={dynamicLocationName} />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="UnivPengajarLps" minHeight={350}>
           <UnivPengajarLps />
         </DeferredSection>
 
-        <DeferredSection minHeight={400}>
+        <DeferredSection section="GaleryBelajarSiswa" defer minHeight={400}>
           <GaleryBelajarSiswa />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSlider" defer minHeight={350}>
           <TestimoniWaSlider
             cityProp={dynamicLocationName}
             title={testimoniWaSliderPascaSarjanaData.title}
@@ -374,23 +213,23 @@ const LesPrivatPascaSarjanaSlug = () => {
           />
         </DeferredSection>
 
-        <DeferredSection minHeight={400}>
+        <DeferredSection section="SuccessStory" defer minHeight={400}>
           <SuccessStory city={dynamicLocationName} />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="TestimoniWaSiswa" defer minHeight={350}>
           <TestimoniWaSiswa cityProp={dynamicLocationName} />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="AllAlumniLpsImage" defer minHeight={450}>
           <AllAlumniLpsImage city={dynamicLocationName} />
         </DeferredSection>
 
-        <DeferredSection minHeight={450}>
+        <DeferredSection section="ListSiswaLPS" defer minHeight={450}>
           <ListSiswaLPS />
         </DeferredSection>
 
-        <DeferredSection minHeight={350}>
+        <DeferredSection section="SliderTestimoniSiswa" defer minHeight={350}>
           <SliderTestimoniSiswa city={dynamicLocationName} />
         </DeferredSection>
       </div>

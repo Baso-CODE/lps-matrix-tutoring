@@ -12,6 +12,7 @@ FROM nginx:stable-alpine
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY security-headers.conf /etc/nginx/security-headers.conf
+COPY --from=builder /app/nginx-route-map.conf /etc/nginx/lps-route-map.conf
 COPY --from=builder /app/dist/ /usr/share/nginx/html/
 
 EXPOSE 80

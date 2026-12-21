@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useState } from "react";
 import "./ProgramBelajarLps.css";
 
@@ -179,39 +179,26 @@ const ProgramBelajarLps = () => {
                   </span>
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      className="program-details-wrapper-v2"
-                      initial={{
-                        opacity: 0,
-                        height: 0,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        height: "auto",
-                      }}
-                      exit={{
-                        opacity: 0,
-                        height: 0,
-                      }}
-                      transition={{
-                        duration: 0.3,
-                        ease: "easeInOut",
-                      }}>
-                      <div className="program-details-v2">
-                        <span
-                          className="program-details-specular-v2"
-                          aria-hidden="true"
-                        />
-                        {program.details}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <motion.div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  aria-hidden={!isOpen}
+                  className="program-details-wrapper-v2"
+                  initial={false}
+                  animate={{
+                    opacity: isOpen ? 1 : 0,
+                    height: isOpen ? "auto" : 0,
+                  }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}>
+                  <div className="program-details-v2">
+                    <span
+                      className="program-details-specular-v2"
+                      aria-hidden="true"
+                    />
+                    {program.details}
+                  </div>
+                </motion.div>
               </div>
             );
           })}

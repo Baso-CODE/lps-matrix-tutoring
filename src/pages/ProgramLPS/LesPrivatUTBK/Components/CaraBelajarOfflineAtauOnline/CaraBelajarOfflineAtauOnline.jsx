@@ -51,8 +51,7 @@ const CaraBelajarOfflineAtauOnline = () => {
         {features.map((feature, index) => (
           <article
             key={feature.title}
-            className="feature-item"
-            data-aos={index % 2 === 0 ? "fade-right" : "fade-left"}>
+            className="feature-item">
             <span className="feature-item-specular" aria-hidden="true" />
 
             <span className="feature-item-refraction" aria-hidden="true" />

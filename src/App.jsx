@@ -13,6 +13,9 @@ import ToTop from "./helpers/ToTop";
 import { fetchContactCs } from "./lib/features/contactCsSlice";
 import { useAppDispatch } from "./lib/hooks";
 import HomePage from "./pages/HomePage/HomePage";
+import NotFoundPage from "./pages/NotFoundPage/NotFoundPage.jsx";
+
+const KnownRoute = lazy(() => import("./seo/KnownRoute.jsx"));
 
 const PageLinkTree = lazy(() => import("./pages/PageLinkTree/PageLinkTree"));
 const BlogPage = lazy(() => import("./pages/Blog/BlogPage"));
@@ -184,7 +187,7 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/links" element={<PageLinkTree />} />
             <Route path="/blog" element={<BlogPage />} />
-            <Route path="/blog/:slug" element={<BlogDetail />} />
+            <Route path="/blog/:slug" element={<KnownRoute><BlogDetail /></KnownRoute>} />
             <Route path="/about-us" element={<AboutPage />} />
             <Route path="/testimoni-lps" element={<TestimonyPage />} />
             <Route
@@ -199,7 +202,7 @@ function App() {
             />
             <Route
               path="/les-privat-utbk-terbaik-di/:slug"
-              element={<LesPrivatUTBKSlug />}
+              element={<KnownRoute><LesPrivatUTBKSlug /></KnownRoute>}
             />
 
             <Route
@@ -208,7 +211,7 @@ function App() {
             />
             <Route
               path="/bimbel-persiapan-cpns-terbaik-di/:slug"
-              element={<LesPrivatCPNSSlug />}
+              element={<KnownRoute><LesPrivatCPNSSlug /></KnownRoute>}
             />
 
             <Route
@@ -217,7 +220,7 @@ function App() {
             />
             <Route
               path="/bimbel-persiapan-masuk-ui-kki-terbaik-di/:slug"
-              element={<SimakUIAndKKISLug />}
+              element={<KnownRoute><SimakUIAndKKISLug /></KnownRoute>}
             />
 
             <Route
@@ -226,7 +229,7 @@ function App() {
             />
             <Route
               path="/les-privat-mahasiswa-terbaik-di/:slug"
-              element={<LesPrivatMahasiswaSlug />}
+              element={<KnownRoute><LesPrivatMahasiswaSlug /></KnownRoute>}
             />
 
             <Route
@@ -235,7 +238,7 @@ function App() {
             />
             <Route
               path="/les-privat-sd-smp-sma-terbaik-di/:slug"
-              element={<LesPrivatSDSMPSMASlug />}
+              element={<KnownRoute><LesPrivatSDSMPSMASlug /></KnownRoute>}
             />
 
             <Route
@@ -244,7 +247,7 @@ function App() {
             />
             <Route
               path="/les-privat-pascasarjana-terbaik-di/:slug"
-              element={<LesPrivatPascaSarjanaSlug />}
+              element={<KnownRoute><LesPrivatPascaSarjanaSlug /></KnownRoute>}
             />
 
             <Route
@@ -253,16 +256,16 @@ function App() {
             />
             <Route
               path="/les-privat-tes-kemampuan-akademik-di/:slug"
-              element={<LesPrivatTKASlug />}
+              element={<KnownRoute><LesPrivatTKASlug /></KnownRoute>}
             />
 
             <Route path="/les-privat-osn-terbaik" element={<LesPrivatOSN />} />
             <Route
               path="/les-privat-osn-terbaik-di/:slug"
-              element={<LesPrivatOSNSlug />}
+              element={<KnownRoute><LesPrivatOSNSlug /></KnownRoute>}
             />
 
-            <Route path="*" element={<HomePage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </main>
